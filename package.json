@@ -1,0 +1,33 @@
+{
+  "name": "subi-online-service",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Subi Online Service – Dynamic Website, Service Discovery Chatbot & Admin CMS (React 19, Vite 8, Local Express Backend)",
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "node server/src/index.mjs",
+    "dev:all": "concurrently -n WEB,API -c cyan,green \"npm run dev\" \"npm run dev:server\"",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "seed": "node server/src/seed.mjs --force",
+    "start": "node server/src/index.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.542.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-router-dom": "^7.8.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.12",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.2",
+    "concurrently": "^9.2.1",
+    "tailwindcss": "^4.1.12",
+    "typescript": "^5.9.2",
+    "vite": "^8.0.0"
+  }
+}

@@ -1,0 +1,15 @@
+node_modules
+dist
+server/node_modules
+server/data/*.json
+server/storage/public/*
+server/storage/private/*
+!server/data/.gitkeep
+!server/storage/public/.gitkeep
+!server/storage/private/.gitkeep
+*.log
+.env
+.env.local
+.env.*.local
+.DS_Store
+Thumbs.db

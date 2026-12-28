@@ -1,0 +1,17 @@
+{
+  "name": "subi-online-service-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local Express REST API, JSON DB, auth & file storage for Subi Online Service",
+  "scripts": {
+    "start": "node src/index.mjs",
+    "dev": "node --watch src/index.mjs",
+    "seed": "node src/seed.mjs --force"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "multer": "^2.0.2"
+  }
+}
