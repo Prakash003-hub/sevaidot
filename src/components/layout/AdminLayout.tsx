@@ -8,6 +8,7 @@ import {
   History,
   Home,
   LayoutDashboard,
+  LogOut,
   Megaphone,
   MessageSquare,
   MoreVertical,
@@ -17,6 +18,7 @@ import {
   Sparkles,
   Users,
 } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 import { useSite } from '../../context/SiteContext';
 import { useToast } from '../../context/ToastContext';
 import { cmsService } from '../../services/apiServices';
@@ -46,6 +48,7 @@ const BOTTOM_TABS = [
 ];
 
 export function AdminLayout() {
+  const { user, signOut } = useAuth();
   const { settings, refreshSite } = useSite();
   const { showToast } = useToast();
   const location = useLocation();
@@ -133,6 +136,15 @@ export function AdminLayout() {
                 <Link to="/chatbot" className="block rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-emerald-50">Open Chatbot</Link>
                 <Link to="/admin/logs" className="block rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-emerald-50">Activity Logs</Link>
                 <Link to="/admin/documents" className="block rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-emerald-50">Documents Library</Link>
+                <div className="my-1 h-px bg-slate-100" />
+                <div className="px-3 py-1 text-[11px] text-slate-500 truncate">{user.email}</div>
+                <button
+                  type="button"
+                  onClick={() => signOut()}
+                  className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-rose-600 hover:bg-rose-50"
+                >
+                  <LogOut className="h-4 w-4" /> Sign Out
+                </button>
               </div>
             )}
           </div>
@@ -159,6 +171,13 @@ export function AdminLayout() {
             >
               Site
             </Link>
+            <button
+              type="button"
+              onClick={() => signOut()}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 px-3 py-1 text-xs font-bold text-white"
+            >
+              <LogOut className="h-3.5 w-3.5" /> Sign Out
+            </button>
           </div>
         </div>
 

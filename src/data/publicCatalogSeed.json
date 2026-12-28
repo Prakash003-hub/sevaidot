@@ -1,0 +1,2909 @@
+{
+  "homeSections": [
+    {
+      "id": "sec_hero",
+      "type": "hero",
+      "badge": "Subi – e seva · CSC",
+      "title": "Online Government Services & Job Alerts",
+      "description": "Apply for certificates, PAN, Voter ID, Ration Card, Patta, or discover via chatbot.",
+      "imageUrl": "/uploads/home/demo_hero_desktop.jpg",
+      "mobileImageUrl": "/uploads/home/demo_hero_mobile.jpg",
+      "slides": [
+        {
+          "id": "slide_esevai",
+          "imageUrl": "/uploads/home/demo_hero_desktop.jpg",
+          "mobileImageUrl": "/uploads/home/demo_hero_mobile.jpg",
+          "badge": "Subi – e seva · CSC",
+          "title": "Online Government Services",
+          "subtitle": "Certificates, PAN, Voter ID, Ration Card & Patta applied online.",
+          "ctaLabel": "Apply Services",
+          "ctaHref": "/services"
+        },
+        {
+          "id": "slide_chatbot",
+          "imageUrl": "/uploads/home/demo_hero_chatbot.jpg",
+          "mobileImageUrl": "/uploads/home/demo_hero_mobile.jpg",
+          "badge": "Smart Assistant",
+          "title": "Apply via Bilingual Chatbot",
+          "subtitle": "Pick services in Tamil or English and upload documents from phone.",
+          "ctaLabel": "Open Chatbot",
+          "ctaHref": "/chatbot"
+        },
+        {
+          "id": "slide_jobs",
+          "imageUrl": "/uploads/home/demo_hero_jobs.jpg",
+          "mobileImageUrl": "/uploads/home/demo_hero_jobs.jpg",
+          "badge": "Govt Job Alerts",
+          "title": "Verified Exam & Job Updates",
+          "subtitle": "Track TNPSC, Banking, Health & District notifications.",
+          "ctaLabel": "View Jobs",
+          "ctaHref": "/jobs"
+        }
+      ],
+      "buttons": [
+        {
+          "label": "Apply Services",
+          "href": "/services",
+          "variant": "primary"
+        },
+        {
+          "label": "Chatbot Apply",
+          "href": "/chatbot",
+          "variant": "outline"
+        }
+      ],
+      "backgroundStyle": "light",
+      "order": 1,
+      "enabled": true,
+      "status": "published",
+      "createdAt": "2026-12-28T20:53:40.329Z",
+      "updatedAt": "2026-12-28T20:53:40.329Z"
+    },
+    {
+      "id": "sec_services",
+      "type": "services_grid",
+      "title": "Popular Services",
+      "featuredServiceIds": [
+        "srv_income",
+        "srv_community",
+        "srv_ration_member",
+        "srv_voter_new",
+        "srv_pan_new",
+        "srv_patta"
+      ],
+      "backgroundStyle": "subtle",
+      "order": 2,
+      "enabled": true,
+      "status": "published",
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "sec_promo",
+      "type": "promo_banner",
+      "badge": "Fast Track Desk",
+      "title": "Need Help Filing Your Documents Online?",
+      "description": "Chat with Subi Assistant in Tamil or English to check exact documents, fees, and submit in minutes.",
+      "imageUrl": "/uploads/home/demo_promo_banner.jpg",
+      "mobileImageUrl": "/uploads/home/demo_promo_banner.jpg",
+      "buttons": [
+        {
+          "label": "Start Chatbot",
+          "href": "/chatbot",
+          "variant": "primary"
+        },
+        {
+          "label": "Track Status",
+          "href": "/updates",
+          "variant": "outline"
+        }
+      ],
+      "backgroundStyle": "teal",
+      "order": 3,
+      "enabled": true,
+      "status": "published",
+      "createdAt": "2026-12-28T20:53:40.329Z",
+      "updatedAt": "2026-12-28T20:53:40.329Z"
+    },
+    {
+      "id": "sec_jobs",
+      "type": "jobs_preview",
+      "title": "Latest Job Alerts",
+      "backgroundStyle": "subtle",
+      "order": 4,
+      "enabled": true,
+      "status": "published",
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "sec_updates",
+      "type": "updates_preview",
+      "title": "Updates & Notices",
+      "backgroundStyle": "subtle",
+      "order": 5,
+      "enabled": true,
+      "status": "published",
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "sec_contact",
+      "type": "contact",
+      "title": "Need Help?",
+      "backgroundStyle": "light",
+      "order": 6,
+      "enabled": true,
+      "status": "published",
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    }
+  ],
+  "navigation": [
+    {
+      "id": "nav_home",
+      "label": "Home",
+      "labelTa": "முகப்பு",
+      "path": "/",
+      "order": 1,
+      "enabled": true,
+      "openInNewTab": false,
+      "location": "both",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "nav_services",
+      "label": "Services",
+      "labelTa": "சேவைகள்",
+      "path": "/services",
+      "order": 2,
+      "enabled": true,
+      "openInNewTab": false,
+      "location": "both",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "nav_jobs",
+      "label": "Jobs",
+      "labelTa": "வேலைவாய்ப்பு",
+      "path": "/jobs",
+      "order": 3,
+      "enabled": true,
+      "openInNewTab": false,
+      "location": "both",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "nav_updates",
+      "label": "Updates",
+      "labelTa": "அறிவிப்புகள்",
+      "path": "/updates",
+      "order": 4,
+      "enabled": true,
+      "openInNewTab": false,
+      "location": "both",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "nav_chatbot",
+      "label": "Chatbot",
+      "labelTa": "உதவி மையம்",
+      "path": "/chatbot",
+      "order": 5,
+      "enabled": true,
+      "openInNewTab": false,
+      "location": "both",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    }
+  ],
+  "serviceCategories": [
+    {
+      "id": "cat_esevai",
+      "name": "e-Sevai Certificates",
+      "nameTa": "இ-சேவை சான்றிதழ்கள்",
+      "description": "Revenue department certificates issued through TN e-Sevai portal",
+      "icon": "FileCheck2",
+      "color": "#0d9488",
+      "order": 1,
+      "enabled": true,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "cat_ration",
+      "name": "Ration / Smart Card Services",
+      "nameTa": "ரேஷன் கார்டு சேவைகள்",
+      "description": "New family card, member add/remove, mobile and address updates",
+      "icon": "CreditCard",
+      "color": "#0f2744",
+      "order": 2,
+      "enabled": true,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "cat_voter",
+      "name": "Voter ID Services",
+      "nameTa": "வாக்காளர் சேவைகள்",
+      "description": "New voter registration, corrections, and replacement EPIC card",
+      "icon": "Vote",
+      "color": "#1d4ed8",
+      "order": 3,
+      "enabled": true,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "cat_land",
+      "name": "Land & Patta Services",
+      "nameTa": "நிலம் & பத்திர சேவைகள்",
+      "description": "Patta transfer, new patta application, Chitta & EC downloads",
+      "icon": "MapPin",
+      "color": "#b45309",
+      "order": 4,
+      "enabled": true,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "cat_pan",
+      "name": "PAN Card Services",
+      "nameTa": "PAN Card சேவைகள்",
+      "description": "New PAN card application, reprints, and name/DOB corrections",
+      "icon": "IdCard",
+      "color": "#0f766e",
+      "order": 5,
+      "enabled": true,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "cat_aadhaar",
+      "name": "Aadhaar Assistance",
+      "nameTa": "ஆதார் சேவைகள்",
+      "description": "PVC order, address update guidance, and document linkage support",
+      "icon": "Fingerprint",
+      "color": "#334155",
+      "order": 6,
+      "enabled": true,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "cat_tneb",
+      "name": "Electricity (TNEB)",
+      "nameTa": "மின்சார சேவைகள் (TNEB)",
+      "description": "New EB connection, bill payment reminders, and name transfer",
+      "icon": "Zap",
+      "color": "#be123c",
+      "order": 7,
+      "enabled": true,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "cat_passport",
+      "name": "Passport & Travel",
+      "nameTa": "பாஸ்போர்ட் சேவைகள்",
+      "description": "Fresh passport, renewal appointment booking, and PCC assistance",
+      "icon": "Plane",
+      "color": "#4338ca",
+      "order": 8,
+      "enabled": true,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "cat_welfare",
+      "name": "Labour & Welfare Boards",
+      "nameTa": "நல வாரிய சேவைகள்",
+      "description": "e-Shram card, construction worker welfare board, and pension schemes",
+      "icon": "ShieldCheck",
+      "color": "#047857",
+      "order": 9,
+      "enabled": true,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "cat_business",
+      "name": "Business & MSME Registration",
+      "nameTa": "உணவு & வணிகப் பதிவு",
+      "description": "Udyam MSME registration, FSSAI, and GST filing guidance",
+      "icon": "Building2",
+      "color": "#1e3a8a",
+      "order": 10,
+      "enabled": true,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    }
+  ],
+  "services": [
+    {
+      "id": "srv_income",
+      "categoryId": "cat_esevai",
+      "title": "Income Certificate",
+      "titleTa": "வருமானச் சான்றிதழ்",
+      "slug": "income-certificate",
+      "description": "Apply online for Tamil Nadu Revenue Department Income Certificate for scholarships, admissions, and welfare schemes.",
+      "fee": 100,
+      "processingTime": "5 – 7 Working Days",
+      "eligibility": [
+        "Permanent resident of Tamil Nadu",
+        "Valid Aadhaar & Smart Family Card required",
+        "Family annual income declaration"
+      ],
+      "requiredDocs": [
+        {
+          "id": "doc_photo",
+          "label": "Passport Size Photo",
+          "labelTa": "புகைப்படம்",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*"
+        },
+        {
+          "id": "doc_aadhaar",
+          "label": "Aadhaar Card",
+          "labelTa": "ஆதார் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        },
+        {
+          "id": "doc_smart_card",
+          "label": "Smart / Ration Card",
+          "labelTa": "ஸ்மார்ட் / ரேஷன் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        },
+        {
+          "id": "doc_income_proof",
+          "label": "Income / Salary Proof",
+          "labelTa": "வருமானச் சான்று",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        }
+      ],
+      "instructions": [
+        "Ensure name matches Aadhaar and Smart Card.",
+        "Upload clear scanned copies (PDF/JPG under 5 MB).",
+        "Keep mobile active for OTP verification."
+      ],
+      "standardFields": [
+        "fullName",
+        "fullNameTa",
+        "dob",
+        "gender",
+        "phone",
+        "aadhaarNumber",
+        "fatherName",
+        "district",
+        "taluk",
+        "village",
+        "pincode",
+        "address"
+      ],
+      "customFields": [
+        {
+          "id": "f_inc_annual",
+          "name": "annualIncome",
+          "label": "Declared Annual Family Income (INR)",
+          "type": "number",
+          "required": true,
+          "min": 0,
+          "max": 50000000,
+          "placeholder": "e.g. 120000"
+        },
+        {
+          "id": "f_inc_purpose",
+          "name": "purpose",
+          "label": "Purpose of Certificate",
+          "type": "select",
+          "required": true,
+          "options": [
+            "College Scholarship",
+            "Education Admission",
+            "Government Scheme",
+            "Bank Loan",
+            "Other"
+          ]
+        }
+      ],
+      "chatbotOptions": [
+        {
+          "id": "opt_std",
+          "label": "Standard Application (5-7 Days)",
+          "description": "Regular Revenue Department filing",
+          "feeDelta": 0
+        },
+        {
+          "id": "opt_assist",
+          "label": "Assisted Doorstep Verification",
+          "description": "Includes document scanning & follow-up alerts",
+          "feeDelta": 50
+        }
+      ],
+      "chatbotKeywords": [
+        "income",
+        "salary",
+        "scholarship",
+        "வருமானம்",
+        "வருமானச் சான்றிதழ்"
+      ],
+      "comingSoon": false,
+      "featured": true,
+      "enabled": true,
+      "status": "published",
+      "order": 1,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z",
+      "imageUrl": "/uploads/services/demo_srv_income.jpg"
+    },
+    {
+      "id": "srv_community",
+      "categoryId": "cat_esevai",
+      "title": "Community Certificate",
+      "titleTa": "வகுப்பு / சாதிச் சான்றிதழ்",
+      "slug": "community-certificate",
+      "description": "New digital Community Certificate (BC, BCM, MBC, SC, ST) or upgrade old handwritten certificate to QR-enabled digital copy.",
+      "fee": 100,
+      "processingTime": "7 – 10 Working Days",
+      "eligibility": [
+        "Resident of Tamil Nadu",
+        "Father/Mother or sibling community certificate required as proof"
+      ],
+      "requiredDocs": [
+        {
+          "id": "doc_photo",
+          "label": "Passport Size Photo",
+          "labelTa": "புகைப்படம்",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*"
+        },
+        {
+          "id": "doc_aadhaar",
+          "label": "Aadhaar Card",
+          "labelTa": "ஆதார் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        },
+        {
+          "id": "doc_smart_card",
+          "label": "Smart / Ration Card",
+          "labelTa": "ஸ்மார்ட் / ரேஷன் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        },
+        {
+          "id": "doc_parent_comm",
+          "label": "Parent Community Certificate",
+          "labelTa": "பெற்றோர் சாதி சான்றிதழ்",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        }
+      ],
+      "instructions": [
+        "Upload parent or blood relative community certificate.",
+        "Provide exact school TC details if applicable."
+      ],
+      "standardFields": [
+        "fullName",
+        "fullNameTa",
+        "dob",
+        "gender",
+        "phone",
+        "aadhaarNumber",
+        "fatherName",
+        "motherName",
+        "community",
+        "religion",
+        "district",
+        "taluk",
+        "address"
+      ],
+      "customFields": [
+        {
+          "id": "f_comm_sub",
+          "name": "subCaste",
+          "label": "Sub-Caste Name",
+          "type": "text",
+          "required": true,
+          "placeholder": "Exact sub-caste as in parent certificate"
+        },
+        {
+          "id": "f_comm_type",
+          "name": "requestType",
+          "label": "Application Type",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "New Certificate",
+            "Old Handwritten to Digital QR"
+          ]
+        }
+      ],
+      "chatbotOptions": [
+        {
+          "id": "opt_new",
+          "label": "New Community Certificate",
+          "feeDelta": 0
+        },
+        {
+          "id": "opt_upgrade",
+          "label": "Old to New Digital Certificate",
+          "feeDelta": 20
+        }
+      ],
+      "chatbotKeywords": [
+        "community",
+        "caste",
+        "bc",
+        "mbc",
+        "sc",
+        "st",
+        "சாதி",
+        "வகுப்பு"
+      ],
+      "comingSoon": false,
+      "featured": true,
+      "enabled": true,
+      "status": "published",
+      "order": 2,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z",
+      "imageUrl": "/uploads/services/demo_srv_community.svg"
+    },
+    {
+      "id": "srv_nativity",
+      "categoryId": "cat_esevai",
+      "title": "Nativity Certificate",
+      "titleTa": "பிறப்பிடச் சான்றிதழ்",
+      "slug": "nativity-certificate",
+      "description": "Official Nativity Certificate establishing continuous residence in Tamil Nadu for counselling, admissions, and jobs.",
+      "fee": 100,
+      "processingTime": "5 – 7 Working Days",
+      "eligibility": [
+        "Minimum 5 years continuous residence in Tamil Nadu"
+      ],
+      "requiredDocs": [
+        {
+          "id": "doc_photo",
+          "label": "Passport Size Photo",
+          "labelTa": "புகைப்படம்",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*"
+        },
+        {
+          "id": "doc_aadhaar",
+          "label": "Aadhaar Card",
+          "labelTa": "ஆதார் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        },
+        {
+          "id": "doc_smart_card",
+          "label": "Smart / Ration Card",
+          "labelTa": "ஸ்மார்ட் / ரேஷன் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        },
+        {
+          "id": "doc_birth",
+          "label": "Birth Certificate / School TC",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        }
+      ],
+      "instructions": [
+        "Attach school transfer certificate or birth certificate."
+      ],
+      "standardFields": [
+        "fullName",
+        "dob",
+        "gender",
+        "phone",
+        "aadhaarNumber",
+        "fatherName",
+        "district",
+        "taluk",
+        "village",
+        "address"
+      ],
+      "customFields": [
+        {
+          "id": "f_nat_years",
+          "name": "yearsResided",
+          "label": "Years Residing in Tamil Nadu",
+          "type": "number",
+          "required": true,
+          "min": 1,
+          "max": 120
+        }
+      ],
+      "chatbotKeywords": [
+        "nativity",
+        "birth",
+        "பிறப்பிட",
+        "நேட்டிவிட்டி"
+      ],
+      "comingSoon": false,
+      "featured": false,
+      "enabled": true,
+      "status": "published",
+      "order": 3,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "srv_first_grad",
+      "categoryId": "cat_esevai",
+      "title": "First Graduate Certificate",
+      "titleTa": "முதல் பட்டதாரி சான்றிதழ்",
+      "slug": "first-graduate-certificate",
+      "description": "First Graduate Certificate for Tamil Nadu students claiming tuition fee concession in engineering & higher education.",
+      "fee": 120,
+      "processingTime": "7 – 12 Working Days",
+      "eligibility": [
+        "No parent or sibling holds a college degree"
+      ],
+      "requiredDocs": [
+        {
+          "id": "doc_photo",
+          "label": "Passport Size Photo",
+          "labelTa": "புகைப்படம்",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*"
+        },
+        {
+          "id": "doc_aadhaar",
+          "label": "Aadhaar Card",
+          "labelTa": "ஆதார் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        },
+        {
+          "id": "doc_smart_card",
+          "label": "Smart / Ration Card",
+          "labelTa": "ஸ்மார்ட் / ரேஷன் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        },
+        {
+          "id": "doc_tc",
+          "label": "Applicant Transfer Certificate / Marksheet",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        }
+      ],
+      "instructions": [
+        "Family member education details must be declared accurately."
+      ],
+      "standardFields": [
+        "fullName",
+        "dob",
+        "gender",
+        "phone",
+        "aadhaarNumber",
+        "fatherName",
+        "motherName",
+        "district",
+        "taluk",
+        "address"
+      ],
+      "customFields": [
+        {
+          "id": "f_fg_course",
+          "name": "courseName",
+          "label": "Proposed Degree / Course",
+          "type": "text",
+          "required": true,
+          "placeholder": "e.g. B.E. Computer Science"
+        }
+      ],
+      "chatbotKeywords": [
+        "first graduate",
+        "degree",
+        "college",
+        "முதல் பட்டதாரி"
+      ],
+      "comingSoon": false,
+      "featured": false,
+      "enabled": true,
+      "status": "published",
+      "order": 4,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "srv_residence",
+      "categoryId": "cat_esevai",
+      "title": "Residence Certificate",
+      "titleTa": "இருப்பிடச் சான்றிதழ்",
+      "slug": "residence-certificate",
+      "description": "Proof of current residential address issued digitally by the Revenue Department.",
+      "fee": 100,
+      "processingTime": "5 – 7 Working Days",
+      "eligibility": [
+        "Resident at the declared address for at least 1 year"
+      ],
+      "requiredDocs": [
+        {
+          "id": "doc_photo",
+          "label": "Passport Size Photo",
+          "labelTa": "புகைப்படம்",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*"
+        },
+        {
+          "id": "doc_aadhaar",
+          "label": "Aadhaar Card",
+          "labelTa": "ஆதார் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        },
+        {
+          "id": "doc_smart_card",
+          "label": "Smart / Ration Card",
+          "labelTa": "ஸ்மார்ட் / ரேஷன் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        }
+      ],
+      "instructions": [
+        "Ensure door number and street match address proof."
+      ],
+      "standardFields": [
+        "fullName",
+        "dob",
+        "gender",
+        "phone",
+        "aadhaarNumber",
+        "doorNo",
+        "street",
+        "village",
+        "taluk",
+        "district",
+        "pincode"
+      ],
+      "customFields": [],
+      "chatbotKeywords": [
+        "residence",
+        "address",
+        "இருப்பிட"
+      ],
+      "comingSoon": false,
+      "featured": false,
+      "enabled": true,
+      "status": "published",
+      "order": 5,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "srv_pstm",
+      "categoryId": "cat_esevai",
+      "title": "PSTM Certificate Assistance",
+      "titleTa": "தமிழ் வழி சான்றிதழ் (PSTM)",
+      "slug": "pstm-certificate",
+      "description": "Guidance and filing for Persons Studied in Tamil Medium certificates required for TNPSC reservations.",
+      "fee": 80,
+      "processingTime": "3 – 5 Working Days",
+      "eligibility": [
+        "Studied from 1st standard to qualifying degree in Tamil medium"
+      ],
+      "requiredDocs": [
+        {
+          "id": "doc_aadhaar",
+          "label": "Aadhaar Card",
+          "labelTa": "ஆதார் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        },
+        {
+          "id": "doc_marksheets",
+          "label": "School / College Marksheets",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        }
+      ],
+      "instructions": [
+        "List all schools and institutions attended clearly."
+      ],
+      "standardFields": [
+        "fullName",
+        "dob",
+        "phone",
+        "aadhaarNumber",
+        "district"
+      ],
+      "customFields": [
+        {
+          "id": "f_pstm_schools",
+          "name": "institutionsList",
+          "label": "Schools / College Studied (Class 1 to Degree)",
+          "type": "textarea",
+          "required": true
+        }
+      ],
+      "chatbotKeywords": [
+        "pstm",
+        "tnpsc",
+        "tamil medium",
+        "தமிழ் வழி"
+      ],
+      "comingSoon": false,
+      "featured": false,
+      "enabled": true,
+      "status": "published",
+      "order": 6,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "srv_obc",
+      "categoryId": "cat_esevai",
+      "title": "OBC Certificate (Central Govt)",
+      "titleTa": "மத்திய அரசு OBC சான்றிதழ்",
+      "slug": "obc-certificate",
+      "description": "Central Government Non-Creamy Layer OBC Certificate for SSC, Railway, Banking, and NEET/JEE applications.",
+      "fee": 150,
+      "processingTime": "7 – 12 Working Days",
+      "eligibility": [
+        "Must belong to BC/MBC listed in Central OBC list",
+        "Family income within non-creamy layer threshold"
+      ],
+      "requiredDocs": [
+        {
+          "id": "doc_photo",
+          "label": "Passport Size Photo",
+          "labelTa": "புகைப்படம்",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*"
+        },
+        {
+          "id": "doc_aadhaar",
+          "label": "Aadhaar Card",
+          "labelTa": "ஆதார் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        },
+        {
+          "id": "doc_smart_card",
+          "label": "Smart / Ration Card",
+          "labelTa": "ஸ்மார்ட் / ரேஷன் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        },
+        {
+          "id": "doc_income_proof",
+          "label": "Income / Salary Proof",
+          "labelTa": "வருமானச் சான்று",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        }
+      ],
+      "instructions": [
+        "Upload state community certificate and income proof together."
+      ],
+      "standardFields": [
+        "fullName",
+        "dob",
+        "gender",
+        "phone",
+        "aadhaarNumber",
+        "fatherName",
+        "community",
+        "district",
+        "taluk",
+        "address"
+      ],
+      "customFields": [],
+      "chatbotKeywords": [
+        "obc",
+        "central",
+        "ssc",
+        "neet",
+        "non creamy"
+      ],
+      "comingSoon": false,
+      "featured": false,
+      "enabled": true,
+      "status": "published",
+      "order": 7,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "srv_ration_member",
+      "categoryId": "cat_ration",
+      "title": "Ration Card Name Add / Remove",
+      "titleTa": "குடும்ப அட்டையில் பெயர் சேர்த்தல் / நீக்கம்",
+      "slug": "ration-card-name-add-remove",
+      "description": "Add a newborn/new family member or remove a shifted/deceased member in your Tamil Nadu Smart Ration Card.",
+      "fee": 120,
+      "processingTime": "7 – 15 Working Days",
+      "eligibility": [
+        "Active TNPDS Smart Family Card holder"
+      ],
+      "requiredDocs": [
+        {
+          "id": "doc_smart_card",
+          "label": "Smart / Ration Card",
+          "labelTa": "ஸ்மார்ட் / ரேஷன் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        },
+        {
+          "id": "doc_aadhaar",
+          "label": "Aadhaar Card",
+          "labelTa": "ஆதார் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        },
+        {
+          "id": "doc_member_proof",
+          "label": "Birth / Marriage / Death Certificate",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        }
+      ],
+      "instructions": [
+        "Registered mobile number must be active for TNPDS OTP."
+      ],
+      "standardFields": [
+        "fullName",
+        "phone",
+        "aadhaarNumber",
+        "district",
+        "taluk",
+        "address"
+      ],
+      "customFields": [
+        {
+          "id": "f_rc_action",
+          "name": "modificationType",
+          "label": "Action Required",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Add Family Member",
+            "Remove Family Member",
+            "Head of Family Change"
+          ]
+        },
+        {
+          "id": "f_rc_number",
+          "name": "smartCardNumber",
+          "label": "Smart Card Number",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "f_rc_member",
+          "name": "memberName",
+          "label": "Member Name to Add / Remove",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "chatbotKeywords": [
+        "ration",
+        "smart card",
+        "family card",
+        "name add",
+        "ரேஷன்",
+        "குடும்ப அட்டை"
+      ],
+      "comingSoon": false,
+      "featured": true,
+      "enabled": true,
+      "status": "published",
+      "order": 8,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z",
+      "imageUrl": "/uploads/services/demo_srv_ration.svg"
+    },
+    {
+      "id": "srv_ration_phone",
+      "categoryId": "cat_ration",
+      "title": "Ration Card Phone Number Update",
+      "titleTa": "குடும்ப அட்டையில் போன் நம்பர் மாற்றம்",
+      "slug": "ration-card-phone-update",
+      "description": "Update or link a new active mobile number with your Tamil Nadu Smart Family Card.",
+      "fee": 0,
+      "processingTime": "1 – 3 Working Days",
+      "eligibility": [
+        "Both old & new SIM accessible for OTP if applicable"
+      ],
+      "requiredDocs": [
+        {
+          "id": "doc_smart_card",
+          "label": "Smart / Ration Card",
+          "labelTa": "ஸ்மார்ட் / ரேஷன் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        },
+        {
+          "id": "doc_aadhaar",
+          "label": "Aadhaar Card",
+          "labelTa": "ஆதார் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        }
+      ],
+      "instructions": [
+        "No government fee for mobile update assistance."
+      ],
+      "standardFields": [
+        "fullName",
+        "phone",
+        "aadhaarNumber"
+      ],
+      "customFields": [
+        {
+          "id": "f_rcp_new",
+          "name": "newMobileNumber",
+          "label": "New Mobile Number",
+          "type": "phone",
+          "required": true
+        }
+      ],
+      "chatbotKeywords": [
+        "ration phone",
+        "mobile update",
+        "போன் நம்பர்"
+      ],
+      "comingSoon": false,
+      "featured": false,
+      "enabled": true,
+      "status": "published",
+      "order": 9,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "srv_voter_new",
+      "categoryId": "cat_voter",
+      "title": "Voter ID New Application",
+      "titleTa": "புதிய வாக்காளர் அட்டை பதிவு",
+      "slug": "voter-id-new",
+      "description": "Fresh Form-6 voter registration for Indian citizens aged 18+ with digital EPIC download support.",
+      "fee": 80,
+      "processingTime": "15 – 30 Working Days",
+      "eligibility": [
+        "Indian citizen aged 18 years or above",
+        "Ordinary resident in the constituency"
+      ],
+      "requiredDocs": [
+        {
+          "id": "doc_photo",
+          "label": "Passport Size Photo",
+          "labelTa": "புகைப்படம்",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*"
+        },
+        {
+          "id": "doc_aadhaar",
+          "label": "Aadhaar Card",
+          "labelTa": "ஆதார் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        },
+        {
+          "id": "doc_age_proof",
+          "label": "Age Proof (Birth Cert / 10th Marksheet)",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        }
+      ],
+      "instructions": [
+        "Upload a straight white-background passport photo."
+      ],
+      "standardFields": [
+        "fullName",
+        "fullNameTa",
+        "dob",
+        "gender",
+        "phone",
+        "aadhaarNumber",
+        "fatherName",
+        "district",
+        "pincode",
+        "address"
+      ],
+      "customFields": [
+        {
+          "id": "f_v_constituency",
+          "name": "constituency",
+          "label": "Assembly Constituency (if known)",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "chatbotKeywords": [
+        "voter",
+        "epic",
+        "form 6",
+        "வாக்காளர்"
+      ],
+      "comingSoon": false,
+      "featured": true,
+      "enabled": true,
+      "status": "published",
+      "order": 10,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z",
+      "imageUrl": "/uploads/services/demo_srv_voter.jpg"
+    },
+    {
+      "id": "srv_voter_corr",
+      "categoryId": "cat_voter",
+      "title": "Voter ID Correction & Address Shift",
+      "titleTa": "வாக்காளர் அட்டை திருத்தம்",
+      "slug": "voter-id-correction",
+      "description": "Form-8 correction for Name, DOB, Photo, Mobile Link, or Assembly constituency address transfer.",
+      "fee": 80,
+      "processingTime": "10 – 20 Working Days",
+      "eligibility": [
+        "Existing EPIC / Voter ID holder"
+      ],
+      "requiredDocs": [
+        {
+          "id": "doc_photo",
+          "label": "Passport Size Photo",
+          "labelTa": "புகைப்படம்",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*"
+        },
+        {
+          "id": "doc_aadhaar",
+          "label": "Aadhaar Card",
+          "labelTa": "ஆதார் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        },
+        {
+          "id": "doc_voter_id",
+          "label": "Voter ID Card",
+          "labelTa": "வாக்காளர் அட்டை",
+          "required": false,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        }
+      ],
+      "instructions": [
+        "Provide existing EPIC number accurately."
+      ],
+      "standardFields": [
+        "fullName",
+        "dob",
+        "phone",
+        "aadhaarNumber",
+        "address"
+      ],
+      "customFields": [
+        {
+          "id": "f_vc_epic",
+          "name": "epicNumber",
+          "label": "Existing Voter ID (EPIC) Number",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "f_vc_changes",
+          "name": "correctionDetails",
+          "label": "Fields to Correct",
+          "type": "textarea",
+          "required": true
+        }
+      ],
+      "chatbotKeywords": [
+        "voter correction",
+        "epic update",
+        "form 8",
+        "வாக்காளர் திருத்தம்"
+      ],
+      "comingSoon": false,
+      "featured": false,
+      "enabled": true,
+      "status": "published",
+      "order": 11,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "srv_pan_new",
+      "categoryId": "cat_pan",
+      "title": "New PAN Card Application",
+      "titleTa": "புதிய PAN Card விண்ணப்பம்",
+      "slug": "new-pan-card",
+      "description": "Apply for a fresh NSDL/UTIITSL PAN Card (e-PAN in 3–5 days & physical card delivered to home address).",
+      "fee": 250,
+      "processingTime": "5 – 10 Working Days",
+      "eligibility": [
+        "Indian citizen with valid Aadhaar linked to mobile"
+      ],
+      "requiredDocs": [
+        {
+          "id": "doc_photo",
+          "label": "Passport Size Photo",
+          "labelTa": "புகைப்படம்",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*"
+        },
+        {
+          "id": "doc_aadhaar",
+          "label": "Aadhaar Card",
+          "labelTa": "ஆதார் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        },
+        {
+          "id": "doc_signature",
+          "label": "Applicant Signature",
+          "labelTa": "கையொப்பம்",
+          "required": false,
+          "maxSizeMb": 2,
+          "acceptedTypes": "image/*"
+        }
+      ],
+      "instructions": [
+        "Signature must be on plain white paper with black/blue pen."
+      ],
+      "standardFields": [
+        "fullName",
+        "dob",
+        "gender",
+        "phone",
+        "aadhaarNumber",
+        "fatherName",
+        "district",
+        "pincode",
+        "address"
+      ],
+      "customFields": [
+        {
+          "id": "f_pan_mode",
+          "name": "deliveryMode",
+          "label": "PAN Card Preference",
+          "type": "radio",
+          "required": true,
+          "options": [
+            "Physical Card + e-PAN",
+            "e-PAN Only (Digital)"
+          ]
+        }
+      ],
+      "chatbotOptions": [
+        {
+          "id": "opt_phys",
+          "label": "Physical Card + e-PAN",
+          "description": "Delivered via India Post",
+          "feeDelta": 0
+        },
+        {
+          "id": "opt_epan",
+          "label": "Digital e-PAN Only",
+          "description": "Delivered to email",
+          "feeDelta": -50
+        }
+      ],
+      "chatbotKeywords": [
+        "pan",
+        "nsdl",
+        "utii",
+        "tax",
+        "பான் கார்டு"
+      ],
+      "comingSoon": false,
+      "featured": true,
+      "enabled": true,
+      "status": "published",
+      "order": 12,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z",
+      "imageUrl": "/uploads/services/demo_srv_pan.svg"
+    },
+    {
+      "id": "srv_pan_corr",
+      "categoryId": "cat_pan",
+      "title": "PAN Card Correction / Reprint",
+      "titleTa": "PAN Card திருத்தம் / நகல்",
+      "slug": "pan-card-correction",
+      "description": "Fix spelling, DOB, father name, photo/signature mismatch, or order a replacement physical PAN card.",
+      "fee": 250,
+      "processingTime": "7 – 14 Working Days",
+      "eligibility": [
+        "Existing PAN Card holder"
+      ],
+      "requiredDocs": [
+        {
+          "id": "doc_photo",
+          "label": "Passport Size Photo",
+          "labelTa": "புகைப்படம்",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*"
+        },
+        {
+          "id": "doc_aadhaar",
+          "label": "Aadhaar Card",
+          "labelTa": "ஆதார் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        },
+        {
+          "id": "doc_signature",
+          "label": "Applicant Signature",
+          "labelTa": "கையொப்பம்",
+          "required": false,
+          "maxSizeMb": 2,
+          "acceptedTypes": "image/*"
+        }
+      ],
+      "instructions": [
+        "Upload existing PAN copy if available."
+      ],
+      "standardFields": [
+        "fullName",
+        "dob",
+        "phone",
+        "aadhaarNumber",
+        "fatherName",
+        "address"
+      ],
+      "customFields": [
+        {
+          "id": "f_panc_num",
+          "name": "existingPan",
+          "label": "Existing 10-Digit PAN Number",
+          "type": "text",
+          "required": true,
+          "pattern": "^[A-Za-z]{5}[0-9]{4}[A-Za-z]{1}$"
+        },
+        {
+          "id": "f_panc_note",
+          "name": "corrections",
+          "label": "Details to Update",
+          "type": "textarea",
+          "required": true
+        }
+      ],
+      "chatbotKeywords": [
+        "pan correction",
+        "reprint",
+        "lost pan",
+        "பான் திருத்தம்"
+      ],
+      "comingSoon": false,
+      "featured": false,
+      "enabled": true,
+      "status": "published",
+      "order": 13,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "srv_patta",
+      "categoryId": "cat_land",
+      "title": "Patta Transfer & Chitta",
+      "titleTa": "பட்டா மாற்றம் & சிட்டா",
+      "slug": "patta-transfer",
+      "description": "Online Tamil Nilam Patta transfer application for registered sale/settlement deeds and FMB/Chitta verification.",
+      "fee": 300,
+      "processingTime": "15 – 30 Working Days",
+      "eligibility": [
+        "Registered sale deed, gift deed, or legal heir document"
+      ],
+      "requiredDocs": [
+        {
+          "id": "doc_aadhaar",
+          "label": "Aadhaar Card",
+          "labelTa": "ஆதார் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        },
+        {
+          "id": "doc_deed",
+          "label": "Registered Sale / Gift Deed PDF",
+          "required": true,
+          "maxSizeMb": 10,
+          "acceptedTypes": ".pdf,image/*"
+        },
+        {
+          "id": "doc_ec",
+          "label": "Latest Encumbrance Certificate (EC)",
+          "required": false,
+          "maxSizeMb": 10,
+          "acceptedTypes": ".pdf,image/*"
+        }
+      ],
+      "instructions": [
+        "Provide survey number and subdivision details clearly."
+      ],
+      "standardFields": [
+        "fullName",
+        "phone",
+        "aadhaarNumber",
+        "district",
+        "taluk",
+        "village"
+      ],
+      "customFields": [
+        {
+          "id": "f_pt_survey",
+          "name": "surveyNumber",
+          "label": "Survey Number & Sub-division",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "f_pt_docno",
+          "name": "documentNumber",
+          "label": "Sale Deed Document Number & Year",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "chatbotKeywords": [
+        "patta",
+        "chitta",
+        "land",
+        "ec",
+        "பட்டா",
+        "சிட்டா"
+      ],
+      "comingSoon": false,
+      "featured": true,
+      "enabled": true,
+      "status": "published",
+      "order": 14,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z",
+      "imageUrl": "/uploads/services/demo_srv_patta.jpg"
+    },
+    {
+      "id": "srv_udyam",
+      "categoryId": "cat_business",
+      "title": "Udyam MSME Certificate",
+      "titleTa": "உத்யம் (MSME) சான்றிதழ்",
+      "slug": "udyam-certificate",
+      "description": "Official Ministry of MSME digital recognition certificate for micro, small and medium businesses.",
+      "fee": 200,
+      "processingTime": "1 – 3 Working Days",
+      "eligibility": [
+        "Active business / sole proprietorship / shop"
+      ],
+      "requiredDocs": [
+        {
+          "id": "doc_aadhaar",
+          "label": "Aadhaar Card",
+          "labelTa": "ஆதார் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        },
+        {
+          "id": "doc_pan",
+          "label": "PAN Card Copy",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        }
+      ],
+      "instructions": [
+        "Mobile number must be linked with Aadhaar."
+      ],
+      "standardFields": [
+        "fullName",
+        "phone",
+        "aadhaarNumber",
+        "district",
+        "pincode",
+        "address"
+      ],
+      "customFields": [
+        {
+          "id": "f_ud_biz",
+          "name": "businessName",
+          "label": "Business / Enterprise Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "f_ud_activity",
+          "name": "majorActivity",
+          "label": "Business Activity",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Manufacturing",
+            "Services",
+            "Trading / Retail"
+          ]
+        }
+      ],
+      "chatbotKeywords": [
+        "udyam",
+        "msme",
+        "business",
+        "உத்யம்",
+        "வணிகம்"
+      ],
+      "comingSoon": false,
+      "featured": false,
+      "enabled": true,
+      "status": "published",
+      "order": 15,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "srv_eshram",
+      "categoryId": "cat_welfare",
+      "title": "e-Shram Card Registration",
+      "titleTa": "இ-ஷ்ரம் அட்டை பதிவு",
+      "slug": "eshram-card",
+      "description": "National database registration for unorganized sector workers providing accidental insurance & welfare scheme eligibility.",
+      "fee": 80,
+      "processingTime": "Same Day / 1 Day",
+      "eligibility": [
+        "Aged 16–59 years",
+        "Not an EPFO/ESIC member or income tax payee"
+      ],
+      "requiredDocs": [
+        {
+          "id": "doc_aadhaar",
+          "label": "Aadhaar Card",
+          "labelTa": "ஆதார் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        },
+        {
+          "id": "doc_passbook",
+          "label": "Bank Passbook Front Page",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        }
+      ],
+      "instructions": [
+        "Provide nominee name and relationship accurately."
+      ],
+      "standardFields": [
+        "fullName",
+        "dob",
+        "gender",
+        "phone",
+        "aadhaarNumber",
+        "address"
+      ],
+      "customFields": [
+        {
+          "id": "f_es_occ",
+          "name": "occupation",
+          "label": "Primary Occupation",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "f_es_nominee",
+          "name": "nomineeName",
+          "label": "Nominee Name",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "chatbotKeywords": [
+        "eshram",
+        "labour",
+        "worker",
+        "தொழிலாளர்",
+        "நலவாரியம்"
+      ],
+      "comingSoon": false,
+      "featured": false,
+      "enabled": true,
+      "status": "published",
+      "order": 16,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "srv_passport",
+      "categoryId": "cat_passport",
+      "title": "Passport Application & Slot Booking",
+      "titleTa": "புதிய பாஸ்போர்ட் விண்ணப்பம்",
+      "slug": "passport-application",
+      "description": "End-to-end Passport Seva online application, document check, and PSK appointment slot booking.",
+      "fee": 350,
+      "processingTime": "Appointment Based",
+      "eligibility": [
+        "Indian citizen with valid address and DOB proof"
+      ],
+      "requiredDocs": [
+        {
+          "id": "doc_aadhaar",
+          "label": "Aadhaar Card",
+          "labelTa": "ஆதார் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        },
+        {
+          "id": "doc_photo",
+          "label": "Passport Size Photo",
+          "labelTa": "புகைப்படம்",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*"
+        },
+        {
+          "id": "doc_edu",
+          "label": "10th / Degree Marksheet (for Non-ECR)",
+          "required": false,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        }
+      ],
+      "instructions": [
+        "Bring original documents to Passport Seva Kendra on appointment day."
+      ],
+      "standardFields": [
+        "fullName",
+        "dob",
+        "gender",
+        "phone",
+        "aadhaarNumber",
+        "fatherName",
+        "motherName",
+        "address"
+      ],
+      "customFields": [
+        {
+          "id": "f_pp_type",
+          "name": "passportType",
+          "label": "Passport Type",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Fresh Passport (36 Pages)",
+            "Fresh Passport (60 Pages)",
+            "Re-issue / Renewal"
+          ]
+        }
+      ],
+      "chatbotKeywords": [
+        "passport",
+        "travel",
+        "visa",
+        "பாஸ்போர்ட்"
+      ],
+      "comingSoon": true,
+      "featured": false,
+      "enabled": true,
+      "status": "published",
+      "order": 17,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "srv_eb_new",
+      "categoryId": "cat_tneb",
+      "title": "New EB Electricity Connection",
+      "titleTa": "புதிய மின் இணைப்பு (TNEB)",
+      "slug": "new-eb-connection",
+      "description": "Online TANGEDCO domestic / commercial new electricity service connection filing and status follow-up.",
+      "fee": 250,
+      "processingTime": "7 – 15 Working Days",
+      "eligibility": [
+        "Property owner or authorized tenant with tax/deed proof"
+      ],
+      "requiredDocs": [
+        {
+          "id": "doc_aadhaar",
+          "label": "Aadhaar Card",
+          "labelTa": "ஆதார் அட்டை",
+          "required": true,
+          "maxSizeMb": 5,
+          "acceptedTypes": "image/*,.pdf"
+        },
+        {
+          "id": "doc_prop",
+          "label": "Property Tax Receipt / Sale Deed",
+          "required": true,
+          "maxSizeMb": 10,
+          "acceptedTypes": ".pdf,image/*"
+        }
+      ],
+      "instructions": [
+        "Keep nearest pole/service connection number ready."
+      ],
+      "standardFields": [
+        "fullName",
+        "phone",
+        "aadhaarNumber",
+        "district",
+        "pincode",
+        "address"
+      ],
+      "customFields": [
+        {
+          "id": "f_eb_tariff",
+          "name": "tariffType",
+          "label": "Connection Type",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Domestic (LA1A)",
+            "Commercial (LV)",
+            "Temporary Construction"
+          ]
+        }
+      ],
+      "chatbotKeywords": [
+        "eb",
+        "tneb",
+        "tangedco",
+        "electricity",
+        "மின்சாரம்"
+      ],
+      "comingSoon": true,
+      "featured": false,
+      "enabled": true,
+      "status": "published",
+      "order": 18,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    }
+  ],
+  "chatbotFlows": [
+    {
+      "id": "flow_cat_esevai",
+      "parentId": null,
+      "title": "e-Sevai Certificates",
+      "titleTa": "இ-சேவை சான்றிதழ்கள்",
+      "buttonText": "இ-சேவை சான்றிதழ்கள் · e-Sevai Certificates",
+      "description": "Revenue department certificates issued through TN e-Sevai portal",
+      "status": "published",
+      "sortOrder": 1,
+      "updatedAt": "2026-12-28T20:53:40.333Z",
+      "children": [
+        {
+          "id": "flow_srv_income",
+          "parentId": "flow_cat_esevai",
+          "title": "Income Certificate",
+          "titleTa": "வருமானச் சான்றிதழ்",
+          "buttonText": "Income Certificate",
+          "description": "Apply online for Tamil Nadu Revenue Department Income Certificate for scholarships, admissions, and welfare schemes.",
+          "status": "published",
+          "sortOrder": 1,
+          "linkedServiceId": "srv_income",
+          "children": [
+            {
+              "id": "flow_opt_srv_income_opt_std",
+              "parentId": "flow_srv_income",
+              "title": "Standard Application (5-7 Days)",
+              "titleTa": "",
+              "buttonText": "Standard Application (5-7 Days)",
+              "description": "Regular Revenue Department filing",
+              "status": "published",
+              "sortOrder": 1,
+              "linkedServiceId": "srv_income",
+              "updatedAt": "2026-12-28T20:53:40.333Z",
+              "response": {
+                "title": "Income Certificate — Standard Application (5-7 Days)",
+                "description": "H1: Income Certificate\nSelected Option: **Standard Application (5-7 Days)**\nRegular Revenue Department filing\n\n- Total Fee: ₹100\n- Processing Time: 5 – 7 Working Days",
+                "actions": [
+                  {
+                    "id": "act_opt_form_srv_income_opt_std",
+                    "type": "open_form",
+                    "buttonText": "Apply: Standard Application (5-7 Days)",
+                    "serviceId": "srv_income"
+                  },
+                  {
+                    "id": "act_opt_wa_srv_income_opt_std",
+                    "type": "whatsapp_share",
+                    "buttonText": "Share on WhatsApp",
+                    "shareContent": "Income Certificate (Standard Application (5-7 Days)) - Fee ₹100"
+                  }
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "flow_opt_srv_income_opt_assist",
+              "parentId": "flow_srv_income",
+              "title": "Assisted Doorstep Verification",
+              "titleTa": "",
+              "buttonText": "Assisted Doorstep Verification (+₹50)",
+              "description": "Includes document scanning & follow-up alerts",
+              "status": "published",
+              "sortOrder": 2,
+              "linkedServiceId": "srv_income",
+              "updatedAt": "2026-12-28T20:53:40.333Z",
+              "response": {
+                "title": "Income Certificate — Assisted Doorstep Verification",
+                "description": "H1: Income Certificate\nSelected Option: **Assisted Doorstep Verification**\nIncludes document scanning & follow-up alerts\n\n- Total Fee: ₹150\n- Processing Time: 5 – 7 Working Days",
+                "actions": [
+                  {
+                    "id": "act_opt_form_srv_income_opt_assist",
+                    "type": "open_form",
+                    "buttonText": "Apply: Assisted Doorstep Verification",
+                    "serviceId": "srv_income"
+                  },
+                  {
+                    "id": "act_opt_wa_srv_income_opt_assist",
+                    "type": "whatsapp_share",
+                    "buttonText": "Share on WhatsApp",
+                    "shareContent": "Income Certificate (Assisted Doorstep Verification) - Fee ₹150"
+                  }
+                ]
+              },
+              "children": []
+            }
+          ],
+          "updatedAt": "2026-12-28T20:53:40.333Z"
+        },
+        {
+          "id": "flow_srv_community",
+          "parentId": "flow_cat_esevai",
+          "title": "Community Certificate",
+          "titleTa": "வகுப்பு / சாதிச் சான்றிதழ்",
+          "buttonText": "Community Certificate",
+          "description": "New digital Community Certificate (BC, BCM, MBC, SC, ST) or upgrade old handwritten certificate to QR-enabled digital copy.",
+          "status": "published",
+          "sortOrder": 2,
+          "linkedServiceId": "srv_community",
+          "children": [
+            {
+              "id": "flow_opt_srv_community_opt_new",
+              "parentId": "flow_srv_community",
+              "title": "New Community Certificate",
+              "titleTa": "",
+              "buttonText": "New Community Certificate",
+              "description": "",
+              "status": "published",
+              "sortOrder": 1,
+              "linkedServiceId": "srv_community",
+              "updatedAt": "2026-12-28T20:53:40.333Z",
+              "response": {
+                "title": "Community Certificate — New Community Certificate",
+                "description": "H1: Community Certificate\nSelected Option: **New Community Certificate**\nNew digital Community Certificate (BC, BCM, MBC, SC, ST) or upgrade old handwritten certificate to QR-enabled digital copy.\n\n- Total Fee: ₹100\n- Processing Time: 7 – 10 Working Days",
+                "actions": [
+                  {
+                    "id": "act_opt_form_srv_community_opt_new",
+                    "type": "open_form",
+                    "buttonText": "Apply: New Community Certificate",
+                    "serviceId": "srv_community"
+                  },
+                  {
+                    "id": "act_opt_wa_srv_community_opt_new",
+                    "type": "whatsapp_share",
+                    "buttonText": "Share on WhatsApp",
+                    "shareContent": "Community Certificate (New Community Certificate) - Fee ₹100"
+                  }
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "flow_opt_srv_community_opt_upgrade",
+              "parentId": "flow_srv_community",
+              "title": "Old to New Digital Certificate",
+              "titleTa": "",
+              "buttonText": "Old to New Digital Certificate (+₹20)",
+              "description": "",
+              "status": "published",
+              "sortOrder": 2,
+              "linkedServiceId": "srv_community",
+              "updatedAt": "2026-12-28T20:53:40.333Z",
+              "response": {
+                "title": "Community Certificate — Old to New Digital Certificate",
+                "description": "H1: Community Certificate\nSelected Option: **Old to New Digital Certificate**\nNew digital Community Certificate (BC, BCM, MBC, SC, ST) or upgrade old handwritten certificate to QR-enabled digital copy.\n\n- Total Fee: ₹120\n- Processing Time: 7 – 10 Working Days",
+                "actions": [
+                  {
+                    "id": "act_opt_form_srv_community_opt_upgrade",
+                    "type": "open_form",
+                    "buttonText": "Apply: Old to New Digital Certificate",
+                    "serviceId": "srv_community"
+                  },
+                  {
+                    "id": "act_opt_wa_srv_community_opt_upgrade",
+                    "type": "whatsapp_share",
+                    "buttonText": "Share on WhatsApp",
+                    "shareContent": "Community Certificate (Old to New Digital Certificate) - Fee ₹120"
+                  }
+                ]
+              },
+              "children": []
+            }
+          ],
+          "updatedAt": "2026-12-28T20:53:40.333Z"
+        },
+        {
+          "id": "flow_srv_nativity",
+          "parentId": "flow_cat_esevai",
+          "title": "Nativity Certificate",
+          "titleTa": "பிறப்பிடச் சான்றிதழ்",
+          "buttonText": "Nativity Certificate",
+          "description": "Official Nativity Certificate establishing continuous residence in Tamil Nadu for counselling, admissions, and jobs.",
+          "status": "published",
+          "sortOrder": 3,
+          "linkedServiceId": "srv_nativity",
+          "response": {
+            "title": "Nativity Certificate",
+            "description": "H1: Nativity Certificate (பிறப்பிடச் சான்றிதழ்)\nOfficial Nativity Certificate establishing continuous residence in Tamil Nadu for counselling, admissions, and jobs.\n\nH2: Service Info\n- Fee: ₹100\n- Processing Time: 5 – 7 Working Days\n\nH2: தேவையான ஆவணங்கள் (Required Documents)\n\ntable:\nS.No$Document$Status\n1$Passport Size Photo (புகைப்படம்)$Required\n2$Aadhaar Card (ஆதார் அட்டை)$Required\n3$Smart / Ration Card (ஸ்மார்ட் / ரேஷன் அட்டை)$Required\n4$Birth Certificate / School TC$Required\n\nH2: குறிப்பு (Note)\n- Attach school transfer certificate or birth certificate.",
+            "actions": [
+              {
+                "id": "act_form_srv_nativity",
+                "type": "open_form",
+                "buttonText": "Apply Online (₹100)",
+                "serviceId": "srv_nativity"
+              },
+              {
+                "id": "act_wa_srv_nativity",
+                "type": "whatsapp_msg",
+                "buttonText": "Ask on WhatsApp",
+                "message": "Hi, I need help applying for Nativity Certificate."
+              }
+            ]
+          },
+          "children": [],
+          "updatedAt": "2026-12-28T20:53:40.333Z"
+        },
+        {
+          "id": "flow_srv_first_grad",
+          "parentId": "flow_cat_esevai",
+          "title": "First Graduate Certificate",
+          "titleTa": "முதல் பட்டதாரி சான்றிதழ்",
+          "buttonText": "First Graduate Certificate",
+          "description": "First Graduate Certificate for Tamil Nadu students claiming tuition fee concession in engineering & higher education.",
+          "status": "published",
+          "sortOrder": 4,
+          "linkedServiceId": "srv_first_grad",
+          "response": {
+            "title": "First Graduate Certificate",
+            "description": "H1: First Graduate Certificate (முதல் பட்டதாரி சான்றிதழ்)\nFirst Graduate Certificate for Tamil Nadu students claiming tuition fee concession in engineering & higher education.\n\nH2: Service Info\n- Fee: ₹120\n- Processing Time: 7 – 12 Working Days\n\nH2: தேவையான ஆவணங்கள் (Required Documents)\n\ntable:\nS.No$Document$Status\n1$Passport Size Photo (புகைப்படம்)$Required\n2$Aadhaar Card (ஆதார் அட்டை)$Required\n3$Smart / Ration Card (ஸ்மார்ட் / ரேஷன் அட்டை)$Required\n4$Applicant Transfer Certificate / Marksheet$Required\n\nH2: குறிப்பு (Note)\n- Family member education details must be declared accurately.",
+            "actions": [
+              {
+                "id": "act_form_srv_first_grad",
+                "type": "open_form",
+                "buttonText": "Apply Online (₹120)",
+                "serviceId": "srv_first_grad"
+              },
+              {
+                "id": "act_wa_srv_first_grad",
+                "type": "whatsapp_msg",
+                "buttonText": "Ask on WhatsApp",
+                "message": "Hi, I need help applying for First Graduate Certificate."
+              }
+            ]
+          },
+          "children": [],
+          "updatedAt": "2026-12-28T20:53:40.333Z"
+        },
+        {
+          "id": "flow_srv_residence",
+          "parentId": "flow_cat_esevai",
+          "title": "Residence Certificate",
+          "titleTa": "இருப்பிடச் சான்றிதழ்",
+          "buttonText": "Residence Certificate",
+          "description": "Proof of current residential address issued digitally by the Revenue Department.",
+          "status": "published",
+          "sortOrder": 5,
+          "linkedServiceId": "srv_residence",
+          "response": {
+            "title": "Residence Certificate",
+            "description": "H1: Residence Certificate (இருப்பிடச் சான்றிதழ்)\nProof of current residential address issued digitally by the Revenue Department.\n\nH2: Service Info\n- Fee: ₹100\n- Processing Time: 5 – 7 Working Days\n\nH2: தேவையான ஆவணங்கள் (Required Documents)\n\ntable:\nS.No$Document$Status\n1$Passport Size Photo (புகைப்படம்)$Required\n2$Aadhaar Card (ஆதார் அட்டை)$Required\n3$Smart / Ration Card (ஸ்மார்ட் / ரேஷன் அட்டை)$Required\n\nH2: குறிப்பு (Note)\n- Ensure door number and street match address proof.",
+            "actions": [
+              {
+                "id": "act_form_srv_residence",
+                "type": "open_form",
+                "buttonText": "Apply Online (₹100)",
+                "serviceId": "srv_residence"
+              },
+              {
+                "id": "act_wa_srv_residence",
+                "type": "whatsapp_msg",
+                "buttonText": "Ask on WhatsApp",
+                "message": "Hi, I need help applying for Residence Certificate."
+              }
+            ]
+          },
+          "children": [],
+          "updatedAt": "2026-12-28T20:53:40.333Z"
+        },
+        {
+          "id": "flow_srv_pstm",
+          "parentId": "flow_cat_esevai",
+          "title": "PSTM Certificate Assistance",
+          "titleTa": "தமிழ் வழி சான்றிதழ் (PSTM)",
+          "buttonText": "PSTM Certificate Assistance",
+          "description": "Guidance and filing for Persons Studied in Tamil Medium certificates required for TNPSC reservations.",
+          "status": "published",
+          "sortOrder": 6,
+          "linkedServiceId": "srv_pstm",
+          "response": {
+            "title": "PSTM Certificate Assistance",
+            "description": "H1: PSTM Certificate Assistance (தமிழ் வழி சான்றிதழ் (PSTM))\nGuidance and filing for Persons Studied in Tamil Medium certificates required for TNPSC reservations.\n\nH2: Service Info\n- Fee: ₹80\n- Processing Time: 3 – 5 Working Days\n\nH2: தேவையான ஆவணங்கள் (Required Documents)\n\ntable:\nS.No$Document$Status\n1$Aadhaar Card (ஆதார் அட்டை)$Required\n2$School / College Marksheets$Required\n\nH2: குறிப்பு (Note)\n- List all schools and institutions attended clearly.",
+            "actions": [
+              {
+                "id": "act_form_srv_pstm",
+                "type": "open_form",
+                "buttonText": "Apply Online (₹80)",
+                "serviceId": "srv_pstm"
+              },
+              {
+                "id": "act_wa_srv_pstm",
+                "type": "whatsapp_msg",
+                "buttonText": "Ask on WhatsApp",
+                "message": "Hi, I need help applying for PSTM Certificate Assistance."
+              }
+            ]
+          },
+          "children": [],
+          "updatedAt": "2026-12-28T20:53:40.333Z"
+        },
+        {
+          "id": "flow_srv_obc",
+          "parentId": "flow_cat_esevai",
+          "title": "OBC Certificate (Central Govt)",
+          "titleTa": "மத்திய அரசு OBC சான்றிதழ்",
+          "buttonText": "OBC Certificate (Central Govt)",
+          "description": "Central Government Non-Creamy Layer OBC Certificate for SSC, Railway, Banking, and NEET/JEE applications.",
+          "status": "published",
+          "sortOrder": 7,
+          "linkedServiceId": "srv_obc",
+          "response": {
+            "title": "OBC Certificate (Central Govt)",
+            "description": "H1: OBC Certificate (Central Govt) (மத்திய அரசு OBC சான்றிதழ்)\nCentral Government Non-Creamy Layer OBC Certificate for SSC, Railway, Banking, and NEET/JEE applications.\n\nH2: Service Info\n- Fee: ₹150\n- Processing Time: 7 – 12 Working Days\n\nH2: தேவையான ஆவணங்கள் (Required Documents)\n\ntable:\nS.No$Document$Status\n1$Passport Size Photo (புகைப்படம்)$Required\n2$Aadhaar Card (ஆதார் அட்டை)$Required\n3$Smart / Ration Card (ஸ்மார்ட் / ரேஷன் அட்டை)$Required\n4$Income / Salary Proof (வருமானச் சான்று)$Required\n\nH2: குறிப்பு (Note)\n- Upload state community certificate and income proof together.",
+            "actions": [
+              {
+                "id": "act_form_srv_obc",
+                "type": "open_form",
+                "buttonText": "Apply Online (₹150)",
+                "serviceId": "srv_obc"
+              },
+              {
+                "id": "act_wa_srv_obc",
+                "type": "whatsapp_msg",
+                "buttonText": "Ask on WhatsApp",
+                "message": "Hi, I need help applying for OBC Certificate (Central Govt)."
+              }
+            ]
+          },
+          "children": [],
+          "updatedAt": "2026-12-28T20:53:40.333Z"
+        }
+      ]
+    },
+    {
+      "id": "flow_cat_ration",
+      "parentId": null,
+      "title": "Ration / Smart Card Services",
+      "titleTa": "ரேஷன் கார்டு சேவைகள்",
+      "buttonText": "ரேஷன் கார்டு சேவைகள் · Ration / Smart Card Services",
+      "description": "New family card, member add/remove, mobile and address updates",
+      "status": "published",
+      "sortOrder": 2,
+      "updatedAt": "2026-12-28T20:53:40.333Z",
+      "children": [
+        {
+          "id": "flow_srv_ration_member",
+          "parentId": "flow_cat_ration",
+          "title": "Ration Card Name Add / Remove",
+          "titleTa": "குடும்ப அட்டையில் பெயர் சேர்த்தல் / நீக்கம்",
+          "buttonText": "Ration Card Name Add / Remove",
+          "description": "Add a newborn/new family member or remove a shifted/deceased member in your Tamil Nadu Smart Ration Card.",
+          "status": "published",
+          "sortOrder": 8,
+          "linkedServiceId": "srv_ration_member",
+          "response": {
+            "title": "Ration Card Name Add / Remove",
+            "description": "H1: Ration Card Name Add / Remove (குடும்ப அட்டையில் பெயர் சேர்த்தல் / நீக்கம்)\nAdd a newborn/new family member or remove a shifted/deceased member in your Tamil Nadu Smart Ration Card.\n\nH2: Service Info\n- Fee: ₹120\n- Processing Time: 7 – 15 Working Days\n\nH2: தேவையான ஆவணங்கள் (Required Documents)\n\ntable:\nS.No$Document$Status\n1$Smart / Ration Card (ஸ்மார்ட் / ரேஷன் அட்டை)$Required\n2$Aadhaar Card (ஆதார் அட்டை)$Required\n3$Birth / Marriage / Death Certificate$Required\n\nH2: குறிப்பு (Note)\n- Registered mobile number must be active for TNPDS OTP.",
+            "actions": [
+              {
+                "id": "act_form_srv_ration_member",
+                "type": "open_form",
+                "buttonText": "Apply Online (₹120)",
+                "serviceId": "srv_ration_member"
+              },
+              {
+                "id": "act_wa_srv_ration_member",
+                "type": "whatsapp_msg",
+                "buttonText": "Ask on WhatsApp",
+                "message": "Hi, I need help applying for Ration Card Name Add / Remove."
+              }
+            ]
+          },
+          "children": [],
+          "updatedAt": "2026-12-28T20:53:40.333Z"
+        },
+        {
+          "id": "flow_srv_ration_phone",
+          "parentId": "flow_cat_ration",
+          "title": "Ration Card Phone Number Update",
+          "titleTa": "குடும்ப அட்டையில் போன் நம்பர் மாற்றம்",
+          "buttonText": "Ration Card Phone Number Update",
+          "description": "Update or link a new active mobile number with your Tamil Nadu Smart Family Card.",
+          "status": "published",
+          "sortOrder": 9,
+          "linkedServiceId": "srv_ration_phone",
+          "response": {
+            "title": "Ration Card Phone Number Update",
+            "description": "H1: Ration Card Phone Number Update (குடும்ப அட்டையில் போன் நம்பர் மாற்றம்)\nUpdate or link a new active mobile number with your Tamil Nadu Smart Family Card.\n\nH2: Service Info\n- Fee: ₹0\n- Processing Time: 1 – 3 Working Days\n\nH2: தேவையான ஆவணங்கள் (Required Documents)\n\ntable:\nS.No$Document$Status\n1$Smart / Ration Card (ஸ்மார்ட் / ரேஷன் அட்டை)$Required\n2$Aadhaar Card (ஆதார் அட்டை)$Required\n\nH2: குறிப்பு (Note)\n- No government fee for mobile update assistance.",
+            "actions": [
+              {
+                "id": "act_form_srv_ration_phone",
+                "type": "open_form",
+                "buttonText": "Apply Online (₹0)",
+                "serviceId": "srv_ration_phone"
+              },
+              {
+                "id": "act_wa_srv_ration_phone",
+                "type": "whatsapp_msg",
+                "buttonText": "Ask on WhatsApp",
+                "message": "Hi, I need help applying for Ration Card Phone Number Update."
+              }
+            ]
+          },
+          "children": [],
+          "updatedAt": "2026-12-28T20:53:40.333Z"
+        }
+      ]
+    },
+    {
+      "id": "flow_cat_voter",
+      "parentId": null,
+      "title": "Voter ID Services",
+      "titleTa": "வாக்காளர் சேவைகள்",
+      "buttonText": "வாக்காளர் சேவைகள் · Voter ID Services",
+      "description": "New voter registration, corrections, and replacement EPIC card",
+      "status": "published",
+      "sortOrder": 3,
+      "updatedAt": "2026-12-28T20:53:40.333Z",
+      "children": [
+        {
+          "id": "flow_srv_voter_new",
+          "parentId": "flow_cat_voter",
+          "title": "Voter ID New Application",
+          "titleTa": "புதிய வாக்காளர் அட்டை பதிவு",
+          "buttonText": "Voter ID New Application",
+          "description": "Fresh Form-6 voter registration for Indian citizens aged 18+ with digital EPIC download support.",
+          "status": "published",
+          "sortOrder": 10,
+          "linkedServiceId": "srv_voter_new",
+          "response": {
+            "title": "Voter ID New Application",
+            "description": "H1: Voter ID New Application (புதிய வாக்காளர் அட்டை பதிவு)\nFresh Form-6 voter registration for Indian citizens aged 18+ with digital EPIC download support.\n\nH2: Service Info\n- Fee: ₹80\n- Processing Time: 15 – 30 Working Days\n\nH2: தேவையான ஆவணங்கள் (Required Documents)\n\ntable:\nS.No$Document$Status\n1$Passport Size Photo (புகைப்படம்)$Required\n2$Aadhaar Card (ஆதார் அட்டை)$Required\n3$Age Proof (Birth Cert / 10th Marksheet)$Required\n\nH2: குறிப்பு (Note)\n- Upload a straight white-background passport photo.",
+            "actions": [
+              {
+                "id": "act_form_srv_voter_new",
+                "type": "open_form",
+                "buttonText": "Apply Online (₹80)",
+                "serviceId": "srv_voter_new"
+              },
+              {
+                "id": "act_wa_srv_voter_new",
+                "type": "whatsapp_msg",
+                "buttonText": "Ask on WhatsApp",
+                "message": "Hi, I need help applying for Voter ID New Application."
+              }
+            ]
+          },
+          "children": [],
+          "updatedAt": "2026-12-28T20:53:40.333Z"
+        },
+        {
+          "id": "flow_srv_voter_corr",
+          "parentId": "flow_cat_voter",
+          "title": "Voter ID Correction & Address Shift",
+          "titleTa": "வாக்காளர் அட்டை திருத்தம்",
+          "buttonText": "Voter ID Correction & Address Shift",
+          "description": "Form-8 correction for Name, DOB, Photo, Mobile Link, or Assembly constituency address transfer.",
+          "status": "published",
+          "sortOrder": 11,
+          "linkedServiceId": "srv_voter_corr",
+          "response": {
+            "title": "Voter ID Correction & Address Shift",
+            "description": "H1: Voter ID Correction & Address Shift (வாக்காளர் அட்டை திருத்தம்)\nForm-8 correction for Name, DOB, Photo, Mobile Link, or Assembly constituency address transfer.\n\nH2: Service Info\n- Fee: ₹80\n- Processing Time: 10 – 20 Working Days\n\nH2: தேவையான ஆவணங்கள் (Required Documents)\n\ntable:\nS.No$Document$Status\n1$Passport Size Photo (புகைப்படம்)$Required\n2$Aadhaar Card (ஆதார் அட்டை)$Required\n3$Voter ID Card (வாக்காளர் அட்டை)$Optional\n\nH2: குறிப்பு (Note)\n- Provide existing EPIC number accurately.",
+            "actions": [
+              {
+                "id": "act_form_srv_voter_corr",
+                "type": "open_form",
+                "buttonText": "Apply Online (₹80)",
+                "serviceId": "srv_voter_corr"
+              },
+              {
+                "id": "act_wa_srv_voter_corr",
+                "type": "whatsapp_msg",
+                "buttonText": "Ask on WhatsApp",
+                "message": "Hi, I need help applying for Voter ID Correction & Address Shift."
+              }
+            ]
+          },
+          "children": [],
+          "updatedAt": "2026-12-28T20:53:40.333Z"
+        }
+      ]
+    },
+    {
+      "id": "flow_cat_land",
+      "parentId": null,
+      "title": "Land & Patta Services",
+      "titleTa": "நிலம் & பத்திர சேவைகள்",
+      "buttonText": "நிலம் & பத்திர சேவைகள் · Land & Patta Services",
+      "description": "Patta transfer, new patta application, Chitta & EC downloads",
+      "status": "published",
+      "sortOrder": 4,
+      "updatedAt": "2026-12-28T20:53:40.333Z",
+      "children": [
+        {
+          "id": "flow_srv_patta",
+          "parentId": "flow_cat_land",
+          "title": "Patta Transfer & Chitta",
+          "titleTa": "பட்டா மாற்றம் & சிட்டா",
+          "buttonText": "Patta Transfer & Chitta",
+          "description": "Online Tamil Nilam Patta transfer application for registered sale/settlement deeds and FMB/Chitta verification.",
+          "status": "published",
+          "sortOrder": 14,
+          "linkedServiceId": "srv_patta",
+          "response": {
+            "title": "Patta Transfer & Chitta",
+            "description": "H1: Patta Transfer & Chitta (பட்டா மாற்றம் & சிட்டா)\nOnline Tamil Nilam Patta transfer application for registered sale/settlement deeds and FMB/Chitta verification.\n\nH2: Service Info\n- Fee: ₹300\n- Processing Time: 15 – 30 Working Days\n\nH2: தேவையான ஆவணங்கள் (Required Documents)\n\ntable:\nS.No$Document$Status\n1$Aadhaar Card (ஆதார் அட்டை)$Required\n2$Registered Sale / Gift Deed PDF$Required\n3$Latest Encumbrance Certificate (EC)$Optional\n\nH2: குறிப்பு (Note)\n- Provide survey number and subdivision details clearly.",
+            "actions": [
+              {
+                "id": "act_form_srv_patta",
+                "type": "open_form",
+                "buttonText": "Apply Online (₹300)",
+                "serviceId": "srv_patta"
+              },
+              {
+                "id": "act_wa_srv_patta",
+                "type": "whatsapp_msg",
+                "buttonText": "Ask on WhatsApp",
+                "message": "Hi, I need help applying for Patta Transfer & Chitta."
+              }
+            ]
+          },
+          "children": [],
+          "updatedAt": "2026-12-28T20:53:40.333Z"
+        }
+      ]
+    },
+    {
+      "id": "flow_cat_pan",
+      "parentId": null,
+      "title": "PAN Card Services",
+      "titleTa": "PAN Card சேவைகள்",
+      "buttonText": "PAN Card சேவைகள் · PAN Card Services",
+      "description": "New PAN card application, reprints, and name/DOB corrections",
+      "status": "published",
+      "sortOrder": 5,
+      "updatedAt": "2026-12-28T20:53:40.333Z",
+      "children": [
+        {
+          "id": "flow_srv_pan_new",
+          "parentId": "flow_cat_pan",
+          "title": "New PAN Card Application",
+          "titleTa": "புதிய PAN Card விண்ணப்பம்",
+          "buttonText": "New PAN Card Application",
+          "description": "Apply for a fresh NSDL/UTIITSL PAN Card (e-PAN in 3–5 days & physical card delivered to home address).",
+          "status": "published",
+          "sortOrder": 12,
+          "linkedServiceId": "srv_pan_new",
+          "children": [
+            {
+              "id": "flow_opt_srv_pan_new_opt_phys",
+              "parentId": "flow_srv_pan_new",
+              "title": "Physical Card + e-PAN",
+              "titleTa": "",
+              "buttonText": "Physical Card + e-PAN",
+              "description": "Delivered via India Post",
+              "status": "published",
+              "sortOrder": 1,
+              "linkedServiceId": "srv_pan_new",
+              "updatedAt": "2026-12-28T20:53:40.333Z",
+              "response": {
+                "title": "New PAN Card Application — Physical Card + e-PAN",
+                "description": "H1: New PAN Card Application\nSelected Option: **Physical Card + e-PAN**\nDelivered via India Post\n\n- Total Fee: ₹250\n- Processing Time: 5 – 10 Working Days",
+                "actions": [
+                  {
+                    "id": "act_opt_form_srv_pan_new_opt_phys",
+                    "type": "open_form",
+                    "buttonText": "Apply: Physical Card + e-PAN",
+                    "serviceId": "srv_pan_new"
+                  },
+                  {
+                    "id": "act_opt_wa_srv_pan_new_opt_phys",
+                    "type": "whatsapp_share",
+                    "buttonText": "Share on WhatsApp",
+                    "shareContent": "New PAN Card Application (Physical Card + e-PAN) - Fee ₹250"
+                  }
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "flow_opt_srv_pan_new_opt_epan",
+              "parentId": "flow_srv_pan_new",
+              "title": "Digital e-PAN Only",
+              "titleTa": "",
+              "buttonText": "Digital e-PAN Only (+₹-50)",
+              "description": "Delivered to email",
+              "status": "published",
+              "sortOrder": 2,
+              "linkedServiceId": "srv_pan_new",
+              "updatedAt": "2026-12-28T20:53:40.333Z",
+              "response": {
+                "title": "New PAN Card Application — Digital e-PAN Only",
+                "description": "H1: New PAN Card Application\nSelected Option: **Digital e-PAN Only**\nDelivered to email\n\n- Total Fee: ₹200\n- Processing Time: 5 – 10 Working Days",
+                "actions": [
+                  {
+                    "id": "act_opt_form_srv_pan_new_opt_epan",
+                    "type": "open_form",
+                    "buttonText": "Apply: Digital e-PAN Only",
+                    "serviceId": "srv_pan_new"
+                  },
+                  {
+                    "id": "act_opt_wa_srv_pan_new_opt_epan",
+                    "type": "whatsapp_share",
+                    "buttonText": "Share on WhatsApp",
+                    "shareContent": "New PAN Card Application (Digital e-PAN Only) - Fee ₹200"
+                  }
+                ]
+              },
+              "children": []
+            }
+          ],
+          "updatedAt": "2026-12-28T20:53:40.333Z"
+        },
+        {
+          "id": "flow_srv_pan_corr",
+          "parentId": "flow_cat_pan",
+          "title": "PAN Card Correction / Reprint",
+          "titleTa": "PAN Card திருத்தம் / நகல்",
+          "buttonText": "PAN Card Correction / Reprint",
+          "description": "Fix spelling, DOB, father name, photo/signature mismatch, or order a replacement physical PAN card.",
+          "status": "published",
+          "sortOrder": 13,
+          "linkedServiceId": "srv_pan_corr",
+          "response": {
+            "title": "PAN Card Correction / Reprint",
+            "description": "H1: PAN Card Correction / Reprint (PAN Card திருத்தம் / நகல்)\nFix spelling, DOB, father name, photo/signature mismatch, or order a replacement physical PAN card.\n\nH2: Service Info\n- Fee: ₹250\n- Processing Time: 7 – 14 Working Days\n\nH2: தேவையான ஆவணங்கள் (Required Documents)\n\ntable:\nS.No$Document$Status\n1$Passport Size Photo (புகைப்படம்)$Required\n2$Aadhaar Card (ஆதார் அட்டை)$Required\n3$Applicant Signature (கையொப்பம்)$Optional\n\nH2: குறிப்பு (Note)\n- Upload existing PAN copy if available.",
+            "actions": [
+              {
+                "id": "act_form_srv_pan_corr",
+                "type": "open_form",
+                "buttonText": "Apply Online (₹250)",
+                "serviceId": "srv_pan_corr"
+              },
+              {
+                "id": "act_wa_srv_pan_corr",
+                "type": "whatsapp_msg",
+                "buttonText": "Ask on WhatsApp",
+                "message": "Hi, I need help applying for PAN Card Correction / Reprint."
+              }
+            ]
+          },
+          "children": [],
+          "updatedAt": "2026-12-28T20:53:40.333Z"
+        }
+      ]
+    },
+    {
+      "id": "flow_cat_aadhaar",
+      "parentId": null,
+      "title": "Aadhaar Assistance",
+      "titleTa": "ஆதார் சேவைகள்",
+      "buttonText": "ஆதார் சேவைகள் · Aadhaar Assistance",
+      "description": "PVC order, address update guidance, and document linkage support",
+      "status": "published",
+      "sortOrder": 6,
+      "updatedAt": "2026-12-28T20:53:40.333Z",
+      "children": []
+    },
+    {
+      "id": "flow_cat_tneb",
+      "parentId": null,
+      "title": "Electricity (TNEB)",
+      "titleTa": "மின்சார சேவைகள் (TNEB)",
+      "buttonText": "மின்சார சேவைகள் (TNEB) · Electricity (TNEB)",
+      "description": "New EB connection, bill payment reminders, and name transfer",
+      "status": "published",
+      "sortOrder": 7,
+      "updatedAt": "2026-12-28T20:53:40.333Z",
+      "children": [
+        {
+          "id": "flow_srv_eb_new",
+          "parentId": "flow_cat_tneb",
+          "title": "New EB Electricity Connection",
+          "titleTa": "புதிய மின் இணைப்பு (TNEB)",
+          "buttonText": "New EB Electricity Connection",
+          "description": "Online TANGEDCO domestic / commercial new electricity service connection filing and status follow-up.",
+          "status": "published",
+          "sortOrder": 18,
+          "linkedServiceId": "srv_eb_new",
+          "response": {
+            "title": "New EB Electricity Connection",
+            "description": "H1: New EB Electricity Connection (புதிய மின் இணைப்பு (TNEB))\nOnline TANGEDCO domestic / commercial new electricity service connection filing and status follow-up.\n\nH2: Service Info\n- Fee: ₹250\n- Processing Time: 7 – 15 Working Days\n\nH2: தேவையான ஆவணங்கள் (Required Documents)\n\ntable:\nS.No$Document$Status\n1$Aadhaar Card (ஆதார் அட்டை)$Required\n2$Property Tax Receipt / Sale Deed$Required\n\nH2: குறிப்பு (Note)\n- Keep nearest pole/service connection number ready.",
+            "actions": [
+              {
+                "id": "act_form_srv_eb_new",
+                "type": "open_form",
+                "buttonText": "View Service Details",
+                "serviceId": "srv_eb_new"
+              },
+              {
+                "id": "act_wa_srv_eb_new",
+                "type": "whatsapp_msg",
+                "buttonText": "Ask on WhatsApp",
+                "message": "Hi, I need help applying for New EB Electricity Connection."
+              }
+            ]
+          },
+          "children": [],
+          "updatedAt": "2026-12-28T20:53:40.333Z"
+        }
+      ]
+    },
+    {
+      "id": "flow_cat_passport",
+      "parentId": null,
+      "title": "Passport & Travel",
+      "titleTa": "பாஸ்போர்ட் சேவைகள்",
+      "buttonText": "பாஸ்போர்ட் சேவைகள் · Passport & Travel",
+      "description": "Fresh passport, renewal appointment booking, and PCC assistance",
+      "status": "published",
+      "sortOrder": 8,
+      "updatedAt": "2026-12-28T20:53:40.333Z",
+      "children": [
+        {
+          "id": "flow_srv_passport",
+          "parentId": "flow_cat_passport",
+          "title": "Passport Application & Slot Booking",
+          "titleTa": "புதிய பாஸ்போர்ட் விண்ணப்பம்",
+          "buttonText": "Passport Application & Slot Booking",
+          "description": "End-to-end Passport Seva online application, document check, and PSK appointment slot booking.",
+          "status": "published",
+          "sortOrder": 17,
+          "linkedServiceId": "srv_passport",
+          "response": {
+            "title": "Passport Application & Slot Booking",
+            "description": "H1: Passport Application & Slot Booking (புதிய பாஸ்போர்ட் விண்ணப்பம்)\nEnd-to-end Passport Seva online application, document check, and PSK appointment slot booking.\n\nH2: Service Info\n- Fee: ₹350\n- Processing Time: Appointment Based\n\nH2: தேவையான ஆவணங்கள் (Required Documents)\n\ntable:\nS.No$Document$Status\n1$Aadhaar Card (ஆதார் அட்டை)$Required\n2$Passport Size Photo (புகைப்படம்)$Required\n3$10th / Degree Marksheet (for Non-ECR)$Optional\n\nH2: குறிப்பு (Note)\n- Bring original documents to Passport Seva Kendra on appointment day.",
+            "actions": [
+              {
+                "id": "act_form_srv_passport",
+                "type": "open_form",
+                "buttonText": "View Service Details",
+                "serviceId": "srv_passport"
+              },
+              {
+                "id": "act_wa_srv_passport",
+                "type": "whatsapp_msg",
+                "buttonText": "Ask on WhatsApp",
+                "message": "Hi, I need help applying for Passport Application & Slot Booking."
+              }
+            ]
+          },
+          "children": [],
+          "updatedAt": "2026-12-28T20:53:40.333Z"
+        }
+      ]
+    },
+    {
+      "id": "flow_cat_welfare",
+      "parentId": null,
+      "title": "Labour & Welfare Boards",
+      "titleTa": "நல வாரிய சேவைகள்",
+      "buttonText": "நல வாரிய சேவைகள் · Labour & Welfare Boards",
+      "description": "e-Shram card, construction worker welfare board, and pension schemes",
+      "status": "published",
+      "sortOrder": 9,
+      "updatedAt": "2026-12-28T20:53:40.333Z",
+      "children": [
+        {
+          "id": "flow_srv_eshram",
+          "parentId": "flow_cat_welfare",
+          "title": "e-Shram Card Registration",
+          "titleTa": "இ-ஷ்ரம் அட்டை பதிவு",
+          "buttonText": "e-Shram Card Registration",
+          "description": "National database registration for unorganized sector workers providing accidental insurance & welfare scheme eligibility.",
+          "status": "published",
+          "sortOrder": 16,
+          "linkedServiceId": "srv_eshram",
+          "response": {
+            "title": "e-Shram Card Registration",
+            "description": "H1: e-Shram Card Registration (இ-ஷ்ரம் அட்டை பதிவு)\nNational database registration for unorganized sector workers providing accidental insurance & welfare scheme eligibility.\n\nH2: Service Info\n- Fee: ₹80\n- Processing Time: Same Day / 1 Day\n\nH2: தேவையான ஆவணங்கள் (Required Documents)\n\ntable:\nS.No$Document$Status\n1$Aadhaar Card (ஆதார் அட்டை)$Required\n2$Bank Passbook Front Page$Required\n\nH2: குறிப்பு (Note)\n- Provide nominee name and relationship accurately.",
+            "actions": [
+              {
+                "id": "act_form_srv_eshram",
+                "type": "open_form",
+                "buttonText": "Apply Online (₹80)",
+                "serviceId": "srv_eshram"
+              },
+              {
+                "id": "act_wa_srv_eshram",
+                "type": "whatsapp_msg",
+                "buttonText": "Ask on WhatsApp",
+                "message": "Hi, I need help applying for e-Shram Card Registration."
+              }
+            ]
+          },
+          "children": [],
+          "updatedAt": "2026-12-28T20:53:40.333Z"
+        }
+      ]
+    },
+    {
+      "id": "flow_cat_business",
+      "parentId": null,
+      "title": "Business & MSME Registration",
+      "titleTa": "உணவு & வணிகப் பதிவு",
+      "buttonText": "உணவு & வணிகப் பதிவு · Business & MSME Registration",
+      "description": "Udyam MSME registration, FSSAI, and GST filing guidance",
+      "status": "published",
+      "sortOrder": 10,
+      "updatedAt": "2026-12-28T20:53:40.333Z",
+      "children": [
+        {
+          "id": "flow_srv_udyam",
+          "parentId": "flow_cat_business",
+          "title": "Udyam MSME Certificate",
+          "titleTa": "உத்யம் (MSME) சான்றிதழ்",
+          "buttonText": "Udyam MSME Certificate",
+          "description": "Official Ministry of MSME digital recognition certificate for micro, small and medium businesses.",
+          "status": "published",
+          "sortOrder": 15,
+          "linkedServiceId": "srv_udyam",
+          "response": {
+            "title": "Udyam MSME Certificate",
+            "description": "H1: Udyam MSME Certificate (உத்யம் (MSME) சான்றிதழ்)\nOfficial Ministry of MSME digital recognition certificate for micro, small and medium businesses.\n\nH2: Service Info\n- Fee: ₹200\n- Processing Time: 1 – 3 Working Days\n\nH2: தேவையான ஆவணங்கள் (Required Documents)\n\ntable:\nS.No$Document$Status\n1$Aadhaar Card (ஆதார் அட்டை)$Required\n2$PAN Card Copy$Required\n\nH2: குறிப்பு (Note)\n- Mobile number must be linked with Aadhaar.",
+            "actions": [
+              {
+                "id": "act_form_srv_udyam",
+                "type": "open_form",
+                "buttonText": "Apply Online (₹200)",
+                "serviceId": "srv_udyam"
+              },
+              {
+                "id": "act_wa_srv_udyam",
+                "type": "whatsapp_msg",
+                "buttonText": "Ask on WhatsApp",
+                "message": "Hi, I need help applying for Udyam MSME Certificate."
+              }
+            ]
+          },
+          "children": [],
+          "updatedAt": "2026-12-28T20:53:40.333Z"
+        }
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "id": "job_tnpsc_ctse",
+      "title": "TNPSC CTSE Recruitment 2027 – 1,166 Vacancies",
+      "slug": "tnpsc-ctse-recruitment-2027",
+      "companyName": "Tamil Nadu Public Service Commission (TNPSC)",
+      "category": "State Government",
+      "location": "Tamil Nadu (All Districts)",
+      "qualifications": "Diploma / Bachelor Degree in relevant discipline",
+      "experience": "Freshers & Experienced",
+      "salary": "₹35,400 – ₹1,38,500 / month",
+      "description": "Combined Technical Services Examination notification issued by TNPSC for 1,166 technical officer and supervisor posts across Tamil Nadu.",
+      "richDetails": "H1: TNPSC CTSE 2027 Overview\nTamil Nadu Public Service Commission (TNPSC) invites online applications for Combined Technical Services Examination (Diploma / ITI / Degree level).\n\n---\ntable:\nOrganization$TNPSC\nTotal Vacancies$1,166 Posts\nApplication Mode$Online (https://apply.tnpscexams.in/)\nSelection Process$Written Exam + Certificate Verification\nJob Location$Across Tamil Nadu\n\nH2: Key Eligibility Criteria\nCandidates must satisfy educational qualifications prescribed for each post and hold valid Tamil Nadu PSTM certificate if claiming Tamil medium reservation.\n\nH3: Documents Required for Online Filing\nOne-Time Registration (OTR), Aadhaar, Passport photo, signature, SSLC/Degree marksheets, Community certificate, and PSTM proof.",
+      "applyUrl": "https://apply.tnpscexams.in/",
+      "actionLabel": "Apply via TNPSC Portal",
+      "contactEmail": "helpdesk@tnpscexams.in",
+      "contactPhone": "+91 97879 73615",
+      "startDate": "2026-12-28",
+      "deadline": "2027-02-01",
+      "status": "published",
+      "comingSoon": false,
+      "featured": true,
+      "displayOrder": 1,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z",
+      "bannerUrl": "/uploads/jobs/demo_job_tnpsc.svg"
+    },
+    {
+      "id": "job_rbi_grade_a",
+      "title": "RBI Grade A Recruitment 2026 – 40 Officer Posts",
+      "slug": "rbi-grade-a-recruitment-2026",
+      "companyName": "Reserve Bank of India (RBI)",
+      "category": "Banking",
+      "location": "All India",
+      "qualifications": "Graduate / Post Graduate in relevant discipline (min 60%)",
+      "experience": "0 – 2 Years",
+      "salary": "₹44,500 – ₹89,150 / month (plus allowances)",
+      "description": "Direct recruitment for Officers in Grade A (General & Specialist) across regional offices of Reserve Bank of India.",
+      "richDetails": "H1: RBI Grade A Officer Notification\nApplications are open for 40 officer vacancies.\n\ntable:\nOrganization$Reserve Bank of India\nPosts$40 Grade A Officers\nPay Scale$Basic ₹44,500 + DA/HRA\nOfficial Website$https://opportunities.rbi.org.in/",
+      "applyUrl": "https://opportunities.rbi.org.in/",
+      "actionLabel": "View Official Notification",
+      "contactEmail": "recruitment@rbi.org.in",
+      "startDate": "2026-12-28",
+      "deadline": "2027-01-19",
+      "status": "published",
+      "featured": true,
+      "displayOrder": 2,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z",
+      "bannerUrl": "/uploads/jobs/demo_job_rbi.jpg"
+    },
+    {
+      "id": "job_tvl_dhs_nurse",
+      "title": "Tirunelveli DHS Recruitment – 51 Staff Nurse Posts",
+      "slug": "tirunelveli-dhs-staff-nurse",
+      "companyName": "District Health Society (DHS), Tirunelveli",
+      "category": "Healthcare",
+      "location": "Tirunelveli",
+      "qualifications": "DGNM / B.Sc Nursing with TN Nursing Council Registration",
+      "experience": "Freshers Eligible",
+      "salary": "₹18,000 / month (Consolidated)",
+      "description": "National Health Mission (NHM-TN) contract recruitment for 51 Staff Nurse posts under Tirunelveli District Health Society.",
+      "richDetails": "H1: Tirunelveli DHS Staff Nurse Recruitment\ntable:\nDepartment$District Health Society (NHM-TN)\nPost Name$Staff Nurse\nVacancies$51\nLocation$Tirunelveli District\nSalary$₹18,000 / Month\n\nH2: How to Apply\nSubmit filled application along with attested copies of Nursing Council registration, community certificate, and Aadhaar.",
+      "contactPhone": "+91 97879 73615",
+      "startDate": "2026-12-28",
+      "deadline": "2027-01-11",
+      "status": "published",
+      "featured": true,
+      "displayOrder": 3,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z",
+      "bannerUrl": "/uploads/jobs/demo_job_dhs.jpg"
+    },
+    {
+      "id": "job_gcc_chennai",
+      "title": "Greater Chennai Corporation – 174 Medical & Health Posts",
+      "slug": "gcc-medical-health-posts",
+      "companyName": "Greater Chennai Corporation (GCC)",
+      "category": "Municipal / Urban",
+      "location": "Chennai",
+      "qualifications": "MBBS / B.Sc / Diploma in Sanitary Inspection",
+      "experience": "0 – 1 Year",
+      "salary": "₹14,000 – ₹60,000 / month",
+      "description": "Chennai City Urban Health Mission (CCUHM) hiring Medical Officers, Health Inspectors, and Support Staff.",
+      "richDetails": "H1: GCC Urban Health Mission\n174 vacancies across Urban Primary Health Centres in Greater Chennai Corporation limits.",
+      "contactEmail": "ccuhm@chennaicorporation.gov.in",
+      "startDate": "2026-12-28",
+      "deadline": "2027-01-15",
+      "status": "published",
+      "featured": false,
+      "displayOrder": 4,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "job_nilgiris_gmch",
+      "title": "Nilgiris GMCH – 33 Account Assistant & MTS Posts",
+      "slug": "nilgiris-gmch-account-assistant-mts",
+      "companyName": "Government Medical College Hospital, Nilgiris",
+      "category": "Healthcare",
+      "location": "Nilgiris (Ooty)",
+      "qualifications": "10th / 12th Pass / B.Com (post dependent)",
+      "experience": "Freshers Eligible",
+      "salary": "₹12,000 – ₹22,000 / month",
+      "description": "District Health Society Nilgiris invites applications for Account Assistant, Multi-Tasking Staff, and lab support roles.",
+      "startDate": "2026-12-28",
+      "deadline": "2027-01-07",
+      "status": "published",
+      "featured": false,
+      "displayOrder": 5,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    {
+      "id": "job_panchayat_expired",
+      "title": "Village Panchayat Secretary – Tirunelveli District (Closed)",
+      "slug": "village-panchayat-secretary-tirunelveli",
+      "companyName": "Tamil Nadu Rural Development (TNRD)",
+      "category": "State Government",
+      "location": "Tirunelveli",
+      "qualifications": "10th Pass (SSLC)",
+      "salary": "₹15,900 – ₹50,400 / month",
+      "description": "Archive listing for Village Panchayat Secretary recruitment drive. Applications are now closed.",
+      "startDate": "2026-11-28",
+      "deadline": "2026-12-23",
+      "status": "expired",
+      "featured": false,
+      "displayOrder": 6,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    }
+  ],
+  "updates": [
+    {
+      "id": "upd_01",
+      "title": "College Scholarship Income Certificate Special Drive",
+      "description": "Students applying for BC/MBC/SC/ST post-matric scholarships can now upload marksheets, Aadhaar & ration card online for expedited Income & Community Certificate verification this month.",
+      "category": "e-Sevai Notice",
+      "publishDate": "2026-12-28",
+      "expiryDate": "2027-01-27",
+      "status": "published",
+      "featured": true,
+      "showAsPopup": false,
+      "actionLabel": "Apply for Income Certificate",
+      "actionUrl": "/services/income-certificate",
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z",
+      "imageUrl": "/uploads/updates/demo_upd_scholarship.jpg"
+    },
+    {
+      "id": "upd_02",
+      "title": "PAN Card Aadhaar Linking Reminder",
+      "description": "Citizens holding unlinked PAN cards should complete Aadhaar linkage immediately to avoid inactive PAN status for banking and filing transactions.",
+      "category": "Important Alert",
+      "publishDate": "2026-12-28",
+      "expiryDate": "2027-02-11",
+      "status": "published",
+      "featured": false,
+      "showAsPopup": false,
+      "actionLabel": "PAN Services",
+      "actionUrl": "/services?category=cat_pan",
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z",
+      "imageUrl": "/uploads/updates/demo_upd_pan_link.jpg"
+    },
+    {
+      "id": "upd_03",
+      "title": "TNEB Bi-Monthly Bill Due Date Check Available",
+      "description": "Check upcoming TNEB electricity bill due dates and submit new domestic connection filings at our helpdesk.",
+      "category": "Utilities",
+      "publishDate": "2026-12-28",
+      "expiryDate": "2027-02-26",
+      "status": "published",
+      "featured": false,
+      "showAsPopup": false,
+      "actionLabel": "Open Chatbot",
+      "actionUrl": "/chatbot",
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z",
+      "imageUrl": "/uploads/updates/demo_upd_tneb.jpg"
+    },
+    {
+      "id": "upd_04",
+      "title": "Upcoming MSME Udyam Awareness Camp (Draft)",
+      "description": "Draft announcement awaiting confirmation of camp venue and dates from local merchants association.",
+      "category": "Announcement",
+      "publishDate": "2027-01-02",
+      "expiryDate": "2027-01-17",
+      "status": "draft",
+      "featured": false,
+      "showAsPopup": false,
+      "createdAt": "2026-12-28T17:44:12.629Z",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    }
+  ],
+  "settings": {
+    "general": {
+      "siteName": "Subi – e seva",
+      "siteNameTa": "இ சேவை மையம் & CSC",
+      "tagline": "Trusted Tamil Nadu e-Sevai, CSC & Digital Citizen Services",
+      "logoUrl": "",
+      "supportWhatsApp": "919787973615",
+      "primaryColor": "#167A45",
+      "accentColor": "#28A66A",
+      "paymentUpiId": "subionline@upi",
+      "paymentInstructions": "Pay the service fee via UPI or at the center counter, then share the transaction reference number in your application notes or with our support desk.",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    "contact": {
+      "phone": "+91 97879 73615",
+      "whatsapp": "919787973615",
+      "email": "support@subionline.local",
+      "address": "Main Road, Burkitmanagaram",
+      "city": "Tirunelveli",
+      "state": "Tamil Nadu",
+      "pincode": "627351",
+      "workingHours": "Mon – Sat: 9:00 AM – 8:00 PM",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    "footer": {
+      "description": "Fast, transparent and reliable online applications for Tamil Nadu e-Sevai certificates, PAN, Voter ID, Ration Card, Passport, MSME Udyam, and verified government job alerts.",
+      "copyrightText": "© 2026 Subi Online Service. All rights reserved.",
+      "quickLinksTitle": "Quick Navigation",
+      "disclaimer": "Subi Online Service is an authorized Common Service Centre (CSC) / facilitation desk assisting citizens with online portal filings.",
+      "socialLinks": [
+        {
+          "label": "WhatsApp",
+          "url": "https://wa.me/919787973615"
+        },
+        {
+          "label": "Telegram Alerts",
+          "url": "https://t.me/subionlineservice"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://youtube.com"
+        }
+      ],
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    "chatbot": {
+      "enabled": true,
+      "botName": "Subi e-Sevai 2.0 Assistant",
+      "subtitle": "Bilingual Service Discovery · தமிழ் / English",
+      "welcomeMessage": "Welcome to Subi Online Service! Choose a category below or search any certificate/service in English or Tamil to view required documents, fees, and apply online.",
+      "welcomeMessageTa": "வணக்கம்! சுபி இ-சேவை 2.0 உதவி மையம். உங்களுக்குத் தேவையான அரசு மற்றும் ஆன்லைன் சேவையைத் தேர்ந்தெடுக்கவும்:",
+      "welcomeBannerUrl": "/uploads/ads/demo_ad_chatbot.jpg",
+      "fallbackMessage": "No exact match found. Try searching keywords like Income, Community, PAN, Voter, Ration, Patta, Passport, or Udyam.",
+      "launcherLabel": "e-Sevai 2.0 Chatbot",
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    },
+    "maintenance": {
+      "enabled": false,
+      "notice": "Scheduled maintenance is in progress. Please check back shortly.",
+      "updatedAt": "2026-12-28T18:50:08.083Z"
+    },
+    "ads": {
+      "items": [
+        {
+          "id": "ad_01",
+          "title": "Fast Track Certificate Desk – Apply Online Today",
+          "placement": "home_strip",
+          "imageUrl": "/uploads/ads/demo_ad_home_strip.jpg",
+          "targetUrl": "/services",
+          "enabled": true
+        },
+        {
+          "id": "ad_02",
+          "title": "Instant WhatsApp Support for PAN & Voter ID",
+          "placement": "chatbot_card",
+          "imageUrl": "/uploads/ads/demo_ad_chatbot.jpg",
+          "targetUrl": "/services?category=cat_pan",
+          "enabled": true
+        },
+        {
+          "id": "ad_03",
+          "title": "Subi e-Sevai – Trusted Citizen Support",
+          "placement": "footer_square",
+          "imageUrl": "/uploads/ads/demo_ad_footer.jpg",
+          "targetUrl": "/chatbot",
+          "enabled": true
+        }
+      ],
+      "updatedAt": "2026-12-28T17:44:12.629Z"
+    }
+  }
+}

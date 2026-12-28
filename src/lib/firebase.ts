@@ -1,5 +1,7 @@
 import { getApp, getApps, initializeApp } from 'firebase/app';
 import { getAnalytics, isSupported, type Analytics } from 'firebase/analytics';
+import { getAuth, GoogleAuthProvider } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
 
 export const firebaseConfig = {
   apiKey: 'AIzaSyDp999vSwq7cdqT0jhe18UGIF7Sw9TzLco',
@@ -11,7 +13,12 @@ export const firebaseConfig = {
   measurementId: 'G-S17W24NJJM',
 };
 
+export const ADMIN_ALLOWLIST_EMAIL = 'prakash.131003k@gmail.com';
+
 export const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
+export const db = getFirestore(app);
+export const auth = getAuth(app);
+export const googleProvider = new GoogleAuthProvider();
 
 export let analytics: Analytics | null = null;
 

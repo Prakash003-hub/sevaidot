@@ -1,0 +1,1394 @@
+rules_version = '2';
+
+// ============================================================================
+// Assumed Data Model — Burkit Service / Subi Online Service (burkitservice)
+// ============================================================================
+//
+// Authority & Auth Assumptions:
+//   - Bootstrap Admin: Firebase Auth token has custom claim `admin == true`, OR
+//     token `email == 'prakash.131003k@gmail.com'` with `email_verified == true`.
+//   - Staff: Firebase Auth token has custom claim `staff == true`, OR the
+//     caller's `users/{request.auth.uid}` document has `role == 'staff'`.
+//   - DB-backed Admin: Caller's `users/{request.auth.uid}` document has
+//     `role == 'admin'` (safe because non-admins cannot set or change `role`).
+//   - Customers: Authenticated Firebase Auth users (including Anonymous Auth
+//     if enabled for zero-login form submissions).
+//   - NOTE: Timestamp fields (`createdAt`, `updatedAt`, `readAt`) expect
+//     Cloud Firestore `timestamp` values (`serverTimestamp()`), NOT ISO strings.
+//
+// Public CMS Catalog (public read of published/enabled docs only; admin write):
+//   Collection: homeSections/{sectionId}
+//     - id: string (required, immutable, == sectionId)
+//     - type: string enum (required)
+//     - title: string 1..200 (required)
+//     - subtitle: string 0..300 (optional)
+//     - description: string 0..4000 (optional)
+//     - badge: string 0..120 (optional)
+//     - imageUrl, mobileImageUrl: valid URL/path <= 1000 or safe image data URL <= 950KB (optional)
+//     - slides: list <= 20 (optional)
+//     - buttons: list <= 10 (optional)
+//     - featuredServiceIds: list <= 50 (optional)
+//     - items: list <= 50 (optional)
+//     - backgroundStyle: 'light' | 'navy' | 'teal' | 'subtle' (optional)
+//     - order: int 0..10000 (required)
+//     - enabled: bool (required)
+//     - status: 'draft' | 'published' (required)
+//     - updatedBy: string 0..120 (optional; avoid storing personal emails here)
+//     - createdAt: timestamp (required, immutable)
+//     - updatedAt: timestamp (required)
+//     Query requirement (non-admin): where('enabled', '==', true), where('status', '==', 'published')
+//
+//   Collection: navigation/{navId}
+//     - id: string (required, immutable, == navId)
+//     - label: string 1..60 (required)
+//     - labelTa: string 0..80 (optional)
+//     - path: valid URL/path 1..200 (required)
+//     - order: int 0..1000 (required)
+//     - enabled: bool (required)
+//     - openInNewTab: bool (optional)
+//     - location: 'header' | 'footer' | 'both' (required)
+//     - updatedAt: timestamp (required)
+//     Query requirement (non-admin): where('enabled', '==', true)
+//
+//   Collection: serviceCategories/{categoryId}
+//     - id: string (required, immutable, == categoryId)
+//     - name: string 1..120 (required)
+//     - nameTa: string 0..160 (optional)
+//     - description: string 0..500 (optional)
+//     - icon: string 0..60 (optional)
+//     - color: string 0..30 (optional)
+//     - order: int 0..1000 (required)
+//     - enabled: bool (required)
+//     - createdAt: timestamp (required, immutable)
+//     - updatedAt: timestamp (required)
+//     Query requirement (non-admin): where('enabled', '==', true)
+//
+//   Collection: services/{serviceId}
+//     - id: string (required, immutable, == serviceId)
+//     - categoryId: string 1..120 (required)
+//     - title: string 1..200 (required)
+//     - titleTa: string 0..220 (optional)
+//     - slug: string 1..160, lowercase kebab-case (required)
+//     - description: string 0..4000 (required)
+//     - imageUrl, ogImageUrl: valid URL/path <= 1000 or safe image data URL <= 950KB (optional)
+//     - fee: number 0..1000000 (required)
+//     - processingTime: string 0..120 (optional)
+//     - eligibility: list <= 30 (optional)
+//     - requiredDocs: list <= 30 (required)
+//     - instructions: list <= 40 (optional)
+//     - standardFields: list <= 40 (required)
+//     - customFields: list <= 50 (required)
+//     - chatbotOptions: list <= 30 (optional)
+//     - chatbotKeywords: list <= 50 (optional)
+//     - comingSoon: bool (required)
+//     - featured: bool (optional)
+//     - enabled: bool (required)
+//     - status: 'draft' | 'published' (required)
+//     - order: int 0..10000 (required)
+//     - createdAt: timestamp (required, immutable)
+//     - updatedAt: timestamp (required)
+//     Query requirement (non-admin): where('enabled', '==', true), where('status', '==', 'published')
+//
+//   Collection: chatbotFlows/{flowId}
+//     - Only 'main' is publicly readable (omit disabled nodes from 'main');
+//       'draft' is admin-only.
+//     - items: list <= 100 (required)
+//     - updatedAt: timestamp (required)
+//
+//   Collection: jobs/{jobId}
+//     - id: string (required, immutable, == jobId)
+//     - title: string 1..220 (required)
+//     - slug: string 1..180, lowercase kebab-case (required)
+//     - companyName: string 1..160 (required)
+//     - companyLogoUrl, bannerUrl: valid URL/path <= 1000 or safe image data URL <= 950KB (optional)
+//     - applyUrl: valid URL/path <= 1000, NO data URLs (optional)
+//     - category: string 1..100 (required)
+//     - location: string 1..160 (required)
+//     - qualifications: string 0..500 (required)
+//     - experience, salary: string 0..150 (optional)
+//     - description: string 0..5000 (required)
+//     - richDetails: string 0..30000 (optional)
+//     - actionLabel: string 0..80 (optional)
+//     - contactEmail: email <= 180 or '' (optional)
+//     - contactPhone: phone <= 30 or '' (optional)
+//     - startDate, deadline: YYYY-MM-DD or '' (optional)
+//     - status: 'draft' | 'published' | 'expired' (required)
+//     - comingSoon, featured: bool (optional)
+//     - displayOrder: int 0..10000 (required)
+//     - whatsappShareText: string 0..2000 (optional)
+//     - createdAt: timestamp (required, immutable)
+//     - updatedAt: timestamp (required)
+//     Query requirement (non-admin): where('status', 'in', ['published', 'expired'])
+//       or where('status', '==', 'published')
+//
+//   Collection: updates/{updateId}
+//     - id: string (required, immutable, == updateId)
+//     - title: string 1..220 (required)
+//     - description: string 0..5000 (required)
+//     - category: string 1..80 (required)
+//     - imageUrl: valid URL/path <= 1000 or safe image data URL <= 950KB (optional)
+//     - actionUrl: valid URL/path <= 1000, NO data URLs (optional)
+//     - publishDate: YYYY-MM-DD (required)
+//     - expiryDate: YYYY-MM-DD or '' (optional)
+//     - status: 'draft' | 'published' (required)
+//     - featured: bool (required)
+//     - showAsPopup: bool (optional)
+//     - actionLabel: string 0..80 (optional)
+//     - createdAt: timestamp (required, immutable)
+//     - updatedAt: timestamp (required)
+//     Query requirement (non-admin): where('status', '==', 'published')
+//
+//   Collection: settings/{settingId}
+//     - Publicly readable docs only: 'general', 'contact', 'footer', 'chatbot',
+//       'maintenance', 'ads'. All others are admin-only.
+//     - Strictly schema-validated per settingId.
+//
+// Customer Submissions & Private Records:
+//   Collection: applications/{appId}
+//     - Contains PII & Aadhaar/form data. NEVER publicly readable.
+//     - Public phone+DOB lookup must run through a trusted backend/Cloud Function,
+//       NOT direct Firestore reads.
+//     - Owner read/query requires where('userId', '==', request.auth.uid).
+//     - Create requires auth, userId == request.auth.uid, status == 'submitted',
+//       published service existence, server timestamps, and no forged 'paid' status
+//       for paid services.
+//     - Owner update allowed ONLY for uploading documents while non-terminal
+//       (and transitioning 'documents_required' -> 'under_review' with append-only
+//       statusHistory). `statusLookupHash` (optional 64-char hex SHA-256) is
+//       immutable for owners and non-admin staff.
+//     - Staff/Admin can read and update workflow/payment/notes; only Admin can delete.
+//
+//   Collection: applicationStatus/{lookupHash}/items/{appId}
+//     - Parent doc `/applicationStatus/{lookupHash}` is permanently denied.
+//     - Non-PII public Track Status mirror for Spark free plan (lookupHash =
+//       lowercase 64-char hex SHA-256 of `<last10digits>_<dob>`).
+//     - Strictly NO name, email, phone, address, Aadhaar, documents, formData,
+//       userId, paymentRef, or statusHistory[].updatedBy!
+//     - Read: staff/admin, or any caller supplying a valid 64-char hex lookupHash.
+//     - Create: authenticated atomic writeBatch alongside applications/{appId}
+//       verified via getAfter() (userId, statusLookupHash, serviceTitle,
+//       feeAmount, paymentStatus must match).
+//     - Update: staff/admin only (with request.time and workflow validation).
+//     - Delete: admin only.
+//     - NOTE: Staff must never enter PII inside adminNotes or statusHistory[].note.
+//
+//   Collection: jobApplications/{jobAppId}
+//     - Contains PII & resume URLs. NEVER publicly readable.
+//     - Owner read/query requires where('userId', '==', request.auth.uid).
+//     - Create requires auth, userId == request.auth.uid, status == 'submitted',
+//       published job existence, server timestamps.
+//     - Staff/Admin can read and update status (forward workflow); only Admin deletes.
+//
+//   Collection: notifications/{notifId}
+//     - Owner read/query requires where('userId', '==', request.auth.uid).
+//     - Staff/Admin create (with read == false, readAt == null).
+//     - Owner update only marks read: false -> true with readAt == request.time.
+//     - Only Admin can delete.
+//
+//   Collection: users/{userId}
+//     - Contains PII (email, phone, address). NEVER publicly or blanket-auth readable.
+//     - Read: owner or staff/admin.
+//     - Self-create: role strictly forced to 'customer', uid == userId.
+//     - Self-update: uid, role, email, createdAt strictly immutable.
+//     - Admin can create/update roles (cannot revoke own admin role) and delete other users.
+//
+//   Collection: adminLogs/{logId}
+//     - Append-only audit trail. Admin-only read. Staff/Admin create where
+//       actorUid == request.auth.uid and createdAt == request.time.
+//     - Update and delete permanently denied.
+//
+//   Collection: files/{fileId}
+//     - Contains ownerUid/ownerEmail metadata. Never publicly readable.
+//     - Read: staff/admin, or owner for visibility == 'private' (query requires
+//       where('visibility', '==', 'private') and where('ownerUid', '==', request.auth.uid)).
+//     - Create: admin (public or private) or authenticated user (private, self-owned).
+//     - Update denied; delete admin-only.
+// ============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ========================================================================
+    // Global Helper Functions
+    // ========================================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasTokenEmailVerified() {
+      return 'email_verified' in request.auth.token &&
+        request.auth.token.email_verified == true;
+    }
+
+    function isBootstrapAdmin() {
+      return isAuthenticated() && (
+        ('admin' in request.auth.token && request.auth.token.admin == true) ||
+        (
+          'email' in request.auth.token &&
+          request.auth.token.email == 'prakash.131003k@gmail.com' &&
+          hasTokenEmailVerified()
+        )
+      );
+    }
+
+    function hasUserDoc() {
+      return exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function userDocRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && (
+        isBootstrapAdmin() ||
+        (hasUserDoc() && userDocRole() == 'admin')
+      );
+    }
+
+    function isStaffOrAdmin() {
+      return isAuthenticated() && (
+        isBootstrapAdmin() ||
+        ('staff' in request.auth.token && request.auth.token.staff == true) ||
+        (hasUserDoc() && userDocRole() in ['admin', 'staff'])
+      );
+    }
+
+    function tokenEmailMatches(emailVal) {
+      return !('email' in request.auth.token) ||
+        !(request.auth.token.email is string) ||
+        request.auth.token.email == '' ||
+        emailVal == request.auth.token.email;
+    }
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isStringBetween(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidOptionalString(data, field, minLen, maxLen) {
+      return !(field in data) ||
+        (data[field] is string &&
+         data[field].size() >= minLen &&
+         data[field].size() <= maxLen);
+    }
+
+    function isValidOptionalBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    function isValidList(listVal, maxSize) {
+      return listVal is list && listVal.size() <= maxSize;
+    }
+
+    function isValidOptionalList(data, field, maxSize) {
+      return !(field in data) || isValidList(data[field], maxSize);
+    }
+
+    function isValidOptionalStringList(data, field, maxSize, maxItemLen) {
+      return !(field in data) || (
+        data[field] is list &&
+        data[field].size() <= maxSize &&
+        (
+          data[field].size() == 0 ||
+          (data[field][0] is string && data[field][0].size() <= maxItemLen)
+        )
+      );
+    }
+
+    function isValidNumberRange(val, minVal, maxVal) {
+      return (val is int || val is float) && val >= minVal && val <= maxVal;
+    }
+
+    function isValidIntRange(val, minVal, maxVal) {
+      return val is int && val >= minVal && val <= maxVal;
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() >= 5 &&
+        email.size() <= 180 &&
+        email.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$');
+    }
+
+    function isValidOptionalEmail(data, field) {
+      return !(field in data) ||
+        data[field] == '' ||
+        isValidEmail(data[field]);
+    }
+
+    function isValidPhone(phone) {
+      return phone is string &&
+        phone.size() >= 7 &&
+        phone.size() <= 30 &&
+        phone.matches('^[0-9+\\s()-]{7,30}$');
+    }
+
+    function isValidOptionalPhone(data, field) {
+      return !(field in data) ||
+        data[field] == '' ||
+        isValidPhone(data[field]);
+    }
+
+    function isValidShortDate(dateStr) {
+      return dateStr is string &&
+        dateStr.matches('^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$');
+    }
+
+    function isValidOptionalShortDate(data, field) {
+      return !(field in data) ||
+        data[field] == '' ||
+        isValidShortDate(data[field]);
+    }
+
+    function isValidSlug(slug) {
+      return slug is string &&
+        slug.size() >= 1 &&
+        slug.size() <= 180 &&
+        slug.matches('^[a-z0-9]+(?:-[a-z0-9]+)*$');
+    }
+
+    function isValidUrlOrPath(url, maxLen) {
+      return url is string &&
+        url.size() >= 1 &&
+        url.size() <= maxLen &&
+        (
+          url.matches('^https://.*') ||
+          url.matches('^http://.*') ||
+          url.matches('^/[^/].*') ||
+          url == '/'
+        );
+    }
+
+    function isValidOptionalUrlOrPath(data, field, maxLen) {
+      return !(field in data) ||
+        data[field] == '' ||
+        isValidUrlOrPath(data[field], maxLen);
+    }
+
+    function isValidExternalUrl(url, maxLen) {
+      return url is string &&
+        url.size() >= 8 &&
+        url.size() <= maxLen &&
+        (url.matches('^https://.*') || url.matches('^http://.*'));
+    }
+
+    function isValidOptionalExternalUrl(data, field, maxLen) {
+      return !(field in data) ||
+        data[field] == '' ||
+        isValidExternalUrl(data[field], maxLen);
+    }
+
+    function isValidImageDataUrl(url) {
+      return url is string &&
+        url.size() <= 950000 &&
+        url.matches('^data:image/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=]+$');
+    }
+
+    function isValidDocumentDataUrl(url) {
+      return url is string &&
+        url.size() <= 850000 &&
+        url.matches('^data:(application/pdf|application/msword|application/vnd\\.openxmlformats-officedocument\\.wordprocessingml\\.document);base64,[A-Za-z0-9+/=]+$');
+    }
+
+    function isValidOptionalImageUrlOrDataUrl(data, field) {
+      return !(field in data) ||
+        data[field] == '' ||
+        isValidUrlOrPath(data[field], 1000) ||
+        isValidImageDataUrl(data[field]);
+    }
+
+    function isValidOptionalDocUrlOrDataUrl(data, field) {
+      return !(field in data) ||
+        data[field] == '' ||
+        isValidUrlOrPath(data[field], 1000) ||
+        isValidDocumentDataUrl(data[field]);
+    }
+
+    function isValidLookupHash(hash) {
+      return hash is string && hash.matches('^[a-f0-9]{64}$');
+    }
+
+    function isSafeFileName(name) {
+      return name is string &&
+        name.size() >= 1 &&
+        name.size() <= 255 &&
+        name.matches('^[^/\\\\]+$') &&
+        !name.matches('.*\\.\\..*');
+    }
+
+    function isValidUploadedDocument(doc) {
+      return doc is map &&
+        hasOnlyAllowedFields(doc, [
+          'id', 'label', 'fileName', 'contentType', 'size', 'url', 'storagePath', 'uploadedAt'
+        ]) &&
+        hasRequiredFields(doc, [
+          'id', 'label', 'fileName', 'contentType', 'size', 'url', 'storagePath', 'uploadedAt'
+        ]) &&
+        isStringBetween(doc.id, 1, 120) &&
+        isStringBetween(doc.label, 1, 120) &&
+        isSafeFileName(doc.fileName) &&
+        (
+          (
+            doc.contentType in ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'] &&
+            (isValidUrlOrPath(doc.url, 1000) || isValidImageDataUrl(doc.url))
+          ) ||
+          (
+            doc.contentType in [
+              'application/pdf', 'application/msword',
+              'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+            ] &&
+            (isValidUrlOrPath(doc.url, 1000) || isValidDocumentDataUrl(doc.url))
+          )
+        ) &&
+        isValidIntRange(doc.size, 1, 10485760) &&
+        isStringBetween(doc.storagePath, 1, 500) &&
+        !doc.storagePath.matches('.*\\.\\..*') &&
+        isStringBetween(doc.uploadedAt, 1, 40);
+    }
+
+    function isValidMirrorStatusHistoryEntry(entry) {
+      return entry is map &&
+        hasOnlyAllowedFields(entry, ['status', 'note', 'at']) &&
+        hasRequiredFields(entry, ['status', 'at']) &&
+        entry.status in [
+          'submitted', 'under_review', 'documents_required',
+          'processing', 'approved', 'completed', 'rejected'
+        ] &&
+        isValidOptionalString(entry, 'note', 0, 500) &&
+        isStringBetween(entry.at, 1, 40);
+    }
+
+    function isValidStatusHistoryEntry(entry) {
+      return entry is map &&
+        hasOnlyAllowedFields(entry, ['status', 'note', 'updatedBy', 'at']) &&
+        hasRequiredFields(entry, ['status', 'at']) &&
+        entry.status in [
+          'submitted', 'under_review', 'documents_required',
+          'processing', 'approved', 'completed', 'rejected'
+        ] &&
+        isValidOptionalString(entry, 'note', 0, 500) &&
+        isValidOptionalString(entry, 'updatedBy', 0, 180) &&
+        isStringBetween(entry.at, 1, 40);
+    }
+
+    // ========================================================================
+    // Domain Validators (called in BOTH create and update rules)
+    // ========================================================================
+
+    function isValidHomeSection(data, sectionId) {
+      return hasOnlyAllowedFields(data, [
+          'id', 'type', 'title', 'subtitle', 'description', 'badge',
+          'imageUrl', 'mobileImageUrl', 'slides', 'buttons',
+          'featuredServiceIds', 'items', 'backgroundStyle',
+          'order', 'enabled', 'status', 'updatedBy', 'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields(data, [
+          'id', 'type', 'title', 'order', 'enabled', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == sectionId &&
+        isStringBetween(data.id, 1, 120) &&
+        data.type in [
+          'hero', 'promo_banner', 'services_grid', 'about', 'why_choose_us',
+          'stats', 'jobs_preview', 'updates_preview', 'contact', 'custom_cta'
+        ] &&
+        isStringBetween(data.title, 1, 200) &&
+        isValidOptionalString(data, 'subtitle', 0, 300) &&
+        isValidOptionalString(data, 'description', 0, 4000) &&
+        isValidOptionalString(data, 'badge', 0, 120) &&
+        isValidOptionalImageUrlOrDataUrl(data, 'imageUrl') &&
+        isValidOptionalImageUrlOrDataUrl(data, 'mobileImageUrl') &&
+        isValidOptionalList(data, 'slides', 20) &&
+        isValidOptionalList(data, 'buttons', 10) &&
+        isValidOptionalStringList(data, 'featuredServiceIds', 50, 120) &&
+        isValidOptionalList(data, 'items', 50) &&
+        (!('backgroundStyle' in data) || data.backgroundStyle in ['light', 'navy', 'teal', 'subtle']) &&
+        isValidIntRange(data.order, 0, 10000) &&
+        data.enabled is bool &&
+        data.status in ['draft', 'published'] &&
+        isValidOptionalString(data, 'updatedBy', 0, 120) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidNavItem(data, navId) {
+      return hasOnlyAllowedFields(data, [
+          'id', 'label', 'labelTa', 'path', 'order',
+          'enabled', 'openInNewTab', 'location', 'updatedAt'
+        ]) &&
+        hasRequiredFields(data, [
+          'id', 'label', 'path', 'order', 'enabled', 'location', 'updatedAt'
+        ]) &&
+        data.id == navId &&
+        isStringBetween(data.id, 1, 120) &&
+        isStringBetween(data.label, 1, 60) &&
+        isValidOptionalString(data, 'labelTa', 0, 80) &&
+        isValidUrlOrPath(data.path, 200) &&
+        isValidIntRange(data.order, 0, 1000) &&
+        data.enabled is bool &&
+        isValidOptionalBool(data, 'openInNewTab') &&
+        data.location in ['header', 'footer', 'both'] &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidServiceCategory(data, catId) {
+      return hasOnlyAllowedFields(data, [
+          'id', 'name', 'nameTa', 'description', 'icon', 'color',
+          'order', 'enabled', 'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields(data, [
+          'id', 'name', 'order', 'enabled', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == catId &&
+        isStringBetween(data.id, 1, 120) &&
+        isStringBetween(data.name, 1, 120) &&
+        isValidOptionalString(data, 'nameTa', 0, 160) &&
+        isValidOptionalString(data, 'description', 0, 500) &&
+        isValidOptionalString(data, 'icon', 0, 60) &&
+        isValidOptionalString(data, 'color', 0, 30) &&
+        isValidIntRange(data.order, 0, 1000) &&
+        data.enabled is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidService(data, serviceId) {
+      return hasOnlyAllowedFields(data, [
+          'id', 'categoryId', 'title', 'titleTa', 'slug', 'description',
+          'imageUrl', 'ogImageUrl', 'fee', 'processingTime', 'eligibility',
+          'requiredDocs', 'instructions', 'standardFields', 'customFields',
+          'chatbotOptions', 'chatbotKeywords', 'comingSoon', 'featured',
+          'enabled', 'status', 'order', 'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields(data, [
+          'id', 'categoryId', 'title', 'slug', 'description', 'fee',
+          'requiredDocs', 'standardFields', 'customFields', 'comingSoon',
+          'enabled', 'status', 'order', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == serviceId &&
+        isStringBetween(data.id, 1, 120) &&
+        isStringBetween(data.categoryId, 1, 120) &&
+        isStringBetween(data.title, 1, 200) &&
+        isValidOptionalString(data, 'titleTa', 0, 220) &&
+        isValidSlug(data.slug) && data.slug.size() <= 160 &&
+        isStringBetween(data.description, 0, 4000) &&
+        isValidOptionalImageUrlOrDataUrl(data, 'imageUrl') &&
+        isValidOptionalImageUrlOrDataUrl(data, 'ogImageUrl') &&
+        isValidNumberRange(data.fee, 0, 1000000) &&
+        isValidOptionalString(data, 'processingTime', 0, 120) &&
+        isValidOptionalStringList(data, 'eligibility', 30, 300) &&
+        isValidList(data.requiredDocs, 30) &&
+        isValidOptionalStringList(data, 'instructions', 40, 500) &&
+        isValidList(data.standardFields, 40) &&
+        (data.standardFields.size() == 0 ||
+          (data.standardFields[0] is string && data.standardFields[0].size() <= 60)) &&
+        isValidList(data.customFields, 50) &&
+        isValidOptionalList(data, 'chatbotOptions', 30) &&
+        isValidOptionalStringList(data, 'chatbotKeywords', 50, 80) &&
+        data.comingSoon is bool &&
+        isValidOptionalBool(data, 'featured') &&
+        data.enabled is bool &&
+        data.status in ['draft', 'published'] &&
+        isValidIntRange(data.order, 0, 10000) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidChatbotFlow(data) {
+      return hasOnlyAllowedFields(data, ['items', 'updatedAt']) &&
+        hasRequiredFields(data, ['items', 'updatedAt']) &&
+        isValidList(data.items, 100) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidJob(data, jobId) {
+      return hasOnlyAllowedFields(data, [
+          'id', 'title', 'slug', 'companyName', 'companyLogoUrl', 'bannerUrl',
+          'category', 'location', 'qualifications', 'experience', 'salary',
+          'description', 'richDetails', 'applyUrl', 'actionLabel',
+          'contactEmail', 'contactPhone', 'startDate', 'deadline',
+          'status', 'comingSoon', 'featured', 'displayOrder',
+          'whatsappShareText', 'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields(data, [
+          'id', 'title', 'slug', 'companyName', 'category', 'location',
+          'qualifications', 'description', 'status', 'displayOrder',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.id == jobId &&
+        isStringBetween(data.id, 1, 120) &&
+        isStringBetween(data.title, 1, 220) &&
+        isValidSlug(data.slug) &&
+        isStringBetween(data.companyName, 1, 160) &&
+        isValidOptionalImageUrlOrDataUrl(data, 'companyLogoUrl') &&
+        isValidOptionalImageUrlOrDataUrl(data, 'bannerUrl') &&
+        isStringBetween(data.category, 1, 100) &&
+        isStringBetween(data.location, 1, 160) &&
+        isStringBetween(data.qualifications, 0, 500) &&
+        isValidOptionalString(data, 'experience', 0, 150) &&
+        isValidOptionalString(data, 'salary', 0, 150) &&
+        isStringBetween(data.description, 0, 5000) &&
+        isValidOptionalString(data, 'richDetails', 0, 30000) &&
+        isValidOptionalUrlOrPath(data, 'applyUrl', 1000) &&
+        isValidOptionalString(data, 'actionLabel', 0, 80) &&
+        isValidOptionalEmail(data, 'contactEmail') &&
+        isValidOptionalPhone(data, 'contactPhone') &&
+        isValidOptionalShortDate(data, 'startDate') &&
+        isValidOptionalShortDate(data, 'deadline') &&
+        data.status in ['draft', 'published', 'expired'] &&
+        isValidOptionalBool(data, 'comingSoon') &&
+        isValidOptionalBool(data, 'featured') &&
+        isValidIntRange(data.displayOrder, 0, 10000) &&
+        isValidOptionalString(data, 'whatsappShareText', 0, 2000) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUpdateItem(data, updateId) {
+      return hasOnlyAllowedFields(data, [
+          'id', 'title', 'description', 'category', 'imageUrl',
+          'publishDate', 'expiryDate', 'status', 'featured',
+          'showAsPopup', 'actionLabel', 'actionUrl', 'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields(data, [
+          'id', 'title', 'description', 'category', 'publishDate',
+          'status', 'featured', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == updateId &&
+        isStringBetween(data.id, 1, 120) &&
+        isStringBetween(data.title, 1, 220) &&
+        isStringBetween(data.description, 0, 5000) &&
+        isStringBetween(data.category, 1, 80) &&
+        isValidOptionalImageUrlOrDataUrl(data, 'imageUrl') &&
+        isValidShortDate(data.publishDate) &&
+        isValidOptionalShortDate(data, 'expiryDate') &&
+        data.status in ['draft', 'published'] &&
+        data.featured is bool &&
+        isValidOptionalBool(data, 'showAsPopup') &&
+        isValidOptionalString(data, 'actionLabel', 0, 80) &&
+        isValidOptionalUrlOrPath(data, 'actionUrl', 1000) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidShareTemplates(templates) {
+      return templates is map &&
+        hasOnlyAllowedFields(templates, [
+          'jobHeader', 'infoHeader', 'serviceHeader', 'generalHeader', 'footerText'
+        ]) &&
+        isValidOptionalString(templates, 'jobHeader', 0, 500) &&
+        isValidOptionalString(templates, 'infoHeader', 0, 500) &&
+        isValidOptionalString(templates, 'serviceHeader', 0, 500) &&
+        isValidOptionalString(templates, 'generalHeader', 0, 500) &&
+        isValidOptionalString(templates, 'footerText', 0, 500);
+    }
+
+    function isValidGeneralSettings(data) {
+      return hasOnlyAllowedFields(data, [
+          'siteName', 'siteNameTa', 'tagline', 'logoUrl', 'supportWhatsApp',
+          'primaryColor', 'accentColor', 'paymentUpiId', 'paymentInstructions',
+          'shareTemplates', 'updatedAt'
+        ]) &&
+        hasRequiredFields(data, ['siteName', 'tagline', 'updatedAt']) &&
+        isStringBetween(data.siteName, 1, 120) &&
+        isValidOptionalString(data, 'siteNameTa', 0, 160) &&
+        isStringBetween(data.tagline, 0, 300) &&
+        isValidOptionalImageUrlOrDataUrl(data, 'logoUrl') &&
+        isValidOptionalPhone(data, 'supportWhatsApp') &&
+        isValidOptionalString(data, 'primaryColor', 0, 30) &&
+        isValidOptionalString(data, 'accentColor', 0, 30) &&
+        isValidOptionalString(data, 'paymentUpiId', 0, 120) &&
+        isValidOptionalString(data, 'paymentInstructions', 0, 1000) &&
+        (!('shareTemplates' in data) || isValidShareTemplates(data.shareTemplates)) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidContactSettings(data) {
+      return hasOnlyAllowedFields(data, [
+          'phone', 'whatsapp', 'email', 'address', 'city',
+          'state', 'pincode', 'workingHours', 'mapEmbedUrl', 'updatedAt'
+        ]) &&
+        hasRequiredFields(data, [
+          'phone', 'whatsapp', 'email', 'address', 'city',
+          'state', 'pincode', 'workingHours', 'updatedAt'
+        ]) &&
+        isValidPhone(data.phone) &&
+        isValidPhone(data.whatsapp) &&
+        isValidEmail(data.email) &&
+        isStringBetween(data.address, 1, 400) &&
+        isStringBetween(data.city, 1, 100) &&
+        isStringBetween(data.state, 1, 100) &&
+        isStringBetween(data.pincode, 4, 12) &&
+        isStringBetween(data.workingHours, 1, 200) &&
+        isValidOptionalExternalUrl(data, 'mapEmbedUrl', 1000) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidFooterSettings(data) {
+      return hasOnlyAllowedFields(data, [
+          'description', 'copyrightText', 'socialLinks',
+          'quickLinksTitle', 'disclaimer', 'updatedAt'
+        ]) &&
+        hasRequiredFields(data, [
+          'description', 'copyrightText', 'socialLinks', 'updatedAt'
+        ]) &&
+        isStringBetween(data.description, 0, 1000) &&
+        isStringBetween(data.copyrightText, 1, 240) &&
+        isValidList(data.socialLinks, 20) &&
+        (
+          data.socialLinks.size() == 0 ||
+          (
+            data.socialLinks[0] is map &&
+            hasOnlyAllowedFields(data.socialLinks[0], ['label', 'url']) &&
+            isStringBetween(data.socialLinks[0].label, 1, 80) &&
+            isValidExternalUrl(data.socialLinks[0].url, 1000)
+          )
+        ) &&
+        isValidOptionalString(data, 'quickLinksTitle', 0, 120) &&
+        isValidOptionalString(data, 'disclaimer', 0, 1000) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidChatbotSettings(data) {
+      return hasOnlyAllowedFields(data, [
+          'enabled', 'botName', 'subtitle', 'welcomeMessage',
+          'welcomeMessageTa', 'welcomeBannerUrl', 'fallbackMessage',
+          'launcherLabel', 'updatedAt'
+        ]) &&
+        hasRequiredFields(data, [
+          'enabled', 'botName', 'subtitle', 'welcomeMessage',
+          'fallbackMessage', 'launcherLabel', 'updatedAt'
+        ]) &&
+        data.enabled is bool &&
+        isStringBetween(data.botName, 1, 120) &&
+        isStringBetween(data.subtitle, 0, 200) &&
+        isStringBetween(data.welcomeMessage, 1, 1500) &&
+        isValidOptionalString(data, 'welcomeMessageTa', 0, 1500) &&
+        isValidOptionalImageUrlOrDataUrl(data, 'welcomeBannerUrl') &&
+        isStringBetween(data.fallbackMessage, 1, 1000) &&
+        isStringBetween(data.launcherLabel, 1, 80) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidMaintenanceSettings(data) {
+      return hasOnlyAllowedFields(data, ['enabled', 'notice', 'updatedAt']) &&
+        hasRequiredFields(data, ['enabled', 'notice', 'updatedAt']) &&
+        data.enabled is bool &&
+        isStringBetween(data.notice, 0, 1000) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAdsSettings(data) {
+      return hasOnlyAllowedFields(data, ['items', 'updatedAt']) &&
+        hasRequiredFields(data, ['items', 'updatedAt']) &&
+        isValidList(data.items, 50) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSettingsDoc(settingId, data) {
+      return (settingId == 'general' && isValidGeneralSettings(data)) ||
+        (settingId == 'contact' && isValidContactSettings(data)) ||
+        (settingId == 'footer' && isValidFooterSettings(data)) ||
+        (settingId == 'chatbot' && isValidChatbotSettings(data)) ||
+        (settingId == 'maintenance' && isValidMaintenanceSettings(data)) ||
+        (settingId == 'ads' && isValidAdsSettings(data));
+    }
+
+    function isValidApplication(data, appId) {
+      return hasOnlyAllowedFields(data, [
+          'id', 'userId', 'customerName', 'customerEmail', 'customerPhone',
+          'serviceId', 'serviceTitle', 'categoryId', 'selectedOption',
+          'formData', 'documents', 'feeAmount', 'paymentStatus',
+          'paymentMethod', 'paymentRef', 'status', 'statusHistory',
+          'adminNotes', 'statusLookupHash', 'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields(data, [
+          'id', 'userId', 'customerName', 'customerEmail', 'serviceId',
+          'serviceTitle', 'categoryId', 'formData', 'documents', 'feeAmount',
+          'paymentStatus', 'status', 'statusHistory', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == appId &&
+        isStringBetween(data.id, 1, 120) &&
+        isStringBetween(data.userId, 1, 128) &&
+        isStringBetween(data.customerName, 1, 120) &&
+        isValidEmail(data.customerEmail) &&
+        isValidOptionalPhone(data, 'customerPhone') &&
+        isStringBetween(data.serviceId, 1, 120) &&
+        isStringBetween(data.serviceTitle, 1, 200) &&
+        isStringBetween(data.categoryId, 1, 120) &&
+        isValidOptionalString(data, 'selectedOption', 0, 200) &&
+        data.formData is map && data.formData.size() <= 50 &&
+        isValidList(data.documents, 20) &&
+        (data.documents.size() == 0 ||
+          (isValidUploadedDocument(data.documents[0]) &&
+           isValidUploadedDocument(data.documents[data.documents.size() - 1]))) &&
+        isValidNumberRange(data.feeAmount, 0, 1000000) &&
+        data.paymentStatus in ['unpaid', 'pending', 'paid', 'refunded'] &&
+        isValidOptionalString(data, 'paymentMethod', 0, 80) &&
+        isValidOptionalString(data, 'paymentRef', 0, 120) &&
+        data.status in [
+          'submitted', 'under_review', 'documents_required',
+          'processing', 'approved', 'completed', 'rejected'
+        ] &&
+        isValidList(data.statusHistory, 50) &&
+        isValidOptionalString(data, 'adminNotes', 0, 2000) &&
+        (!('statusLookupHash' in data) ||
+          data.statusLookupHash == '' ||
+          isValidLookupHash(data.statusLookupHash)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidServiceIdPath(id) {
+      return id is string && id.matches('^[a-zA-Z0-9_-]{1,120}$');
+    }
+
+    function isValidServiceForApplicationCreate(serviceId, feeAmount, paymentStatus) {
+      let srvPath = /databases/$(database)/documents/services/$(serviceId);
+      return isValidServiceIdPath(serviceId) &&
+        exists(srvPath) &&
+        get(srvPath).data.enabled == true &&
+        get(srvPath).data.status == 'published' &&
+        (
+          paymentStatus in ['unpaid', 'pending'] ||
+          (feeAmount == 0 && paymentStatus == 'paid' && get(srvPath).data.fee == 0)
+        );
+    }
+
+    function isValidStaffAppStatusTransition(prev, next) {
+      return isAdmin() || (
+        (prev == 'submitted' && next in ['submitted', 'under_review', 'documents_required', 'processing', 'rejected']) ||
+        (prev == 'under_review' && next in ['under_review', 'documents_required', 'processing', 'approved', 'rejected']) ||
+        (prev == 'documents_required' && next in ['documents_required', 'under_review', 'processing', 'rejected']) ||
+        (prev == 'processing' && next in ['processing', 'documents_required', 'approved', 'completed', 'rejected']) ||
+        (prev == 'approved' && next in ['approved', 'completed', 'rejected']) ||
+        (prev == 'completed' && next == 'completed') ||
+        (prev == 'rejected' && next == 'rejected')
+      );
+    }
+
+    function isValidOwnerApplicationDocUpdate() {
+      let ownerDocOnly = areImmutableFieldsUnchanged([
+          'id', 'userId', 'customerName', 'customerEmail', 'customerPhone',
+          'serviceId', 'serviceTitle', 'categoryId', 'selectedOption',
+          'formData', 'feeAmount', 'paymentStatus', 'paymentMethod',
+          'paymentRef', 'adminNotes', 'statusLookupHash', 'createdAt'
+        ]);
+      let newHist = request.resource.data.statusHistory;
+      let oldHist = resource.data.statusHistory;
+      return ownerDocOnly &&
+        request.resource.data.updatedAt == request.time &&
+        resource.data.status in ['submitted', 'under_review', 'documents_required', 'processing'] &&
+        (
+          (
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['documents', 'updatedAt'])
+          ) ||
+          (
+            resource.data.status == 'documents_required' &&
+            request.resource.data.status == 'under_review' &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'documents', 'status', 'statusHistory', 'updatedAt'
+            ]) &&
+            newHist.size() == oldHist.size() + 1 &&
+            newHist[0:oldHist.size()] == oldHist &&
+            isValidStatusHistoryEntry(newHist[newHist.size() - 1]) &&
+            newHist[newHist.size() - 1].status == 'under_review'
+          )
+        );
+    }
+
+    function isValidApplicationStatusMirror(data, appId) {
+      return hasOnlyAllowedFields(data, [
+          'id', 'serviceTitle', 'selectedOption', 'feeAmount', 'paymentStatus',
+          'status', 'statusHistory', 'adminNotes', 'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields(data, [
+          'id', 'serviceTitle', 'feeAmount', 'paymentStatus',
+          'status', 'statusHistory', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == appId &&
+        isStringBetween(data.id, 1, 120) &&
+        isStringBetween(data.serviceTitle, 1, 200) &&
+        isValidOptionalString(data, 'selectedOption', 0, 200) &&
+        isValidNumberRange(data.feeAmount, 0, 1000000) &&
+        data.paymentStatus in ['unpaid', 'pending', 'paid', 'refunded'] &&
+        data.status in [
+          'submitted', 'under_review', 'documents_required',
+          'processing', 'approved', 'completed', 'rejected'
+        ] &&
+        isValidList(data.statusHistory, 50) &&
+        (data.statusHistory.size() == 0 ||
+          (isValidMirrorStatusHistoryEntry(data.statusHistory[0]) &&
+           isValidMirrorStatusHistoryEntry(data.statusHistory[data.statusHistory.size() - 1]))) &&
+        isValidOptionalString(data, 'adminNotes', 0, 2000) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function matchesCreatedApplicationMirror(lookupHash, appId, data) {
+      let appPath = /databases/$(database)/documents/applications/$(appId);
+      return existsAfter(appPath) &&
+        getAfter(appPath).data.userId == request.auth.uid &&
+        'statusLookupHash' in getAfter(appPath).data &&
+        getAfter(appPath).data.statusLookupHash == lookupHash &&
+        getAfter(appPath).data.serviceTitle == data.serviceTitle &&
+        getAfter(appPath).data.feeAmount == data.feeAmount &&
+        getAfter(appPath).data.paymentStatus == data.paymentStatus;
+    }
+
+    function isValidJobApplication(data, jobAppId) {
+      return hasOnlyAllowedFields(data, [
+          'id', 'jobId', 'jobTitle', 'companyName', 'userId',
+          'applicantName', 'email', 'phone', 'qualification',
+          'experience', 'coverNote', 'resumeUrl', 'resumeName',
+          'status', 'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields(data, [
+          'id', 'jobId', 'jobTitle', 'companyName', 'userId',
+          'applicantName', 'email', 'phone', 'qualification',
+          'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id == jobAppId &&
+        isStringBetween(data.id, 1, 120) &&
+        isStringBetween(data.jobId, 1, 120) &&
+        isStringBetween(data.jobTitle, 1, 220) &&
+        isStringBetween(data.companyName, 1, 160) &&
+        isStringBetween(data.userId, 1, 128) &&
+        isStringBetween(data.applicantName, 1, 120) &&
+        isValidEmail(data.email) &&
+        isValidPhone(data.phone) &&
+        isStringBetween(data.qualification, 1, 200) &&
+        isValidOptionalString(data, 'experience', 0, 120) &&
+        isValidOptionalString(data, 'coverNote', 0, 2000) &&
+        isValidOptionalDocUrlOrDataUrl(data, 'resumeUrl') &&
+        isValidOptionalString(data, 'resumeName', 0, 200) &&
+        data.status in ['submitted', 'reviewed', 'shortlisted', 'rejected'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isOpenPublishedJob(jobId) {
+      let jobPath = /databases/$(database)/documents/jobs/$(jobId);
+      return isValidServiceIdPath(jobId) &&
+        exists(jobPath) &&
+        get(jobPath).data.status == 'published';
+    }
+
+    function isValidJobAppStatusTransition(prev, next) {
+      return isAdmin() || (
+        (prev == 'submitted' && next in ['submitted', 'reviewed', 'shortlisted', 'rejected']) ||
+        (prev == 'reviewed' && next in ['reviewed', 'shortlisted', 'rejected']) ||
+        (prev == 'shortlisted' && next in ['shortlisted', 'rejected']) ||
+        (prev == 'rejected' && next == 'rejected')
+      );
+    }
+
+    function isValidNotification(data, notifId) {
+      return hasOnlyAllowedFields(data, [
+          'id', 'userId', 'title', 'message', 'type',
+          'referenceId', 'read', 'readAt', 'createdAt'
+        ]) &&
+        hasRequiredFields(data, [
+          'id', 'userId', 'title', 'message', 'type', 'read', 'createdAt'
+        ]) &&
+        data.id == notifId &&
+        isStringBetween(data.id, 1, 120) &&
+        isStringBetween(data.userId, 1, 128) &&
+        isStringBetween(data.title, 1, 200) &&
+        isStringBetween(data.message, 1, 1000) &&
+        data.type in ['application', 'job', 'update', 'system'] &&
+        isValidOptionalString(data, 'referenceId', 0, 120) &&
+        data.read is bool &&
+        (
+          (data.read == false && (!('readAt' in data) || data.readAt == null)) ||
+          (data.read == true && 'readAt' in data && data.readAt is timestamp)
+        ) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidNotificationPrefs(prefs) {
+      return prefs is map &&
+        hasOnlyAllowedFields(prefs, ['emailUpdates', 'statusAlerts']) &&
+        isValidOptionalBool(prefs, 'emailUpdates') &&
+        isValidOptionalBool(prefs, 'statusAlerts');
+    }
+
+    function isValidUser(data, userId) {
+      return hasOnlyAllowedFields(data, [
+          'uid', 'displayName', 'email', 'phone', 'address',
+          'photoURL', 'role', 'notificationPrefs', 'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields(data, [
+          'uid', 'displayName', 'email', 'role', 'createdAt', 'updatedAt'
+        ]) &&
+        data.uid == userId &&
+        isStringBetween(data.uid, 1, 128) &&
+        isStringBetween(data.displayName, 1, 120) &&
+        isValidEmail(data.email) &&
+        isValidOptionalPhone(data, 'phone') &&
+        isValidOptionalString(data, 'address', 0, 500) &&
+        isValidOptionalUrlOrPath(data, 'photoURL', 1000) &&
+        data.role in ['customer', 'staff', 'admin'] &&
+        (!('notificationPrefs' in data) || isValidNotificationPrefs(data.notificationPrefs)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAdminLog(data, logId) {
+      return hasOnlyAllowedFields(data, [
+          'id', 'actorUid', 'actorEmail', 'action', 'entityType',
+          'entityId', 'summary', 'metadata', 'createdAt'
+        ]) &&
+        hasRequiredFields(data, [
+          'id', 'actorUid', 'actorEmail', 'action', 'entityType', 'summary', 'createdAt'
+        ]) &&
+        data.id == logId &&
+        isStringBetween(data.id, 1, 120) &&
+        isStringBetween(data.actorUid, 1, 128) &&
+        data.actorUid == request.auth.uid &&
+        isValidEmail(data.actorEmail) &&
+        tokenEmailMatches(data.actorEmail) &&
+        isStringBetween(data.action, 1, 100) &&
+        isStringBetween(data.entityType, 1, 80) &&
+        isValidOptionalString(data, 'entityId', 0, 120) &&
+        isStringBetween(data.summary, 1, 500) &&
+        (!('metadata' in data) || (data.metadata is map && data.metadata.size() <= 30)) &&
+        data.createdAt == request.time;
+    }
+
+    function isValidFileRecord(data, fileId) {
+      return hasOnlyAllowedFields(data, [
+          'id', 'visibility', 'folder', 'label', 'originalName', 'fileName',
+          'contentType', 'size', 'url', 'ownerUid', 'ownerEmail', 'createdAt'
+        ]) &&
+        hasRequiredFields(data, [
+          'id', 'visibility', 'originalName', 'fileName', 'contentType',
+          'size', 'url', 'ownerUid', 'ownerEmail', 'createdAt'
+        ]) &&
+        data.id == fileId &&
+        isStringBetween(data.id, 1, 120) &&
+        data.visibility in ['public', 'private'] &&
+        (!('folder' in data) || data.folder in ['home', 'services', 'jobs', 'updates', 'branding', 'ads']) &&
+        isValidOptionalString(data, 'label', 0, 120) &&
+        isStringBetween(data.originalName, 1, 255) &&
+        isSafeFileName(data.fileName) &&
+        (
+          (
+            data.visibility == 'public' &&
+            data.contentType in ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/gif'] &&
+            isValidIntRange(data.size, 1, 5242880) &&
+            (isValidUrlOrPath(data.url, 1000) || isValidImageDataUrl(data.url))
+          ) ||
+          (
+            data.visibility == 'private' &&
+            isValidIntRange(data.size, 1, 10485760) &&
+            (
+              (
+                data.contentType in ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'] &&
+                (isValidUrlOrPath(data.url, 1000) || isValidImageDataUrl(data.url))
+              ) ||
+              (
+                data.contentType in [
+                  'application/pdf', 'application/msword',
+                  'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+                ] &&
+                (isValidUrlOrPath(data.url, 1000) || isValidDocumentDataUrl(data.url))
+              )
+            )
+          )
+        ) &&
+        isStringBetween(data.ownerUid, 1, 128) &&
+        isValidEmail(data.ownerEmail) &&
+        data.createdAt is timestamp;
+    }
+
+    // ========================================================================
+    // Public CMS Catalog Collections
+    // ========================================================================
+
+    match /homeSections/{sectionId} {
+      allow read: if isAdmin() || (resource.data.enabled == true && resource.data.status == 'published');
+      allow create: if isAdmin() && isValidHomeSection(request.resource.data, sectionId);
+      allow update: if isAdmin() &&
+        isValidHomeSection(request.resource.data, sectionId) &&
+        areImmutableFieldsUnchanged(['id', 'createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /navigation/{navId} {
+      allow read: if isAdmin() || resource.data.enabled == true;
+      allow create: if isAdmin() && isValidNavItem(request.resource.data, navId);
+      allow update: if isAdmin() &&
+        isValidNavItem(request.resource.data, navId) &&
+        areImmutableFieldsUnchanged(['id']);
+      allow delete: if isAdmin();
+    }
+
+    match /serviceCategories/{categoryId} {
+      allow read: if isAdmin() || resource.data.enabled == true;
+      allow create: if isAdmin() && isValidServiceCategory(request.resource.data, categoryId);
+      allow update: if isAdmin() &&
+        isValidServiceCategory(request.resource.data, categoryId) &&
+        areImmutableFieldsUnchanged(['id', 'createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /services/{serviceId} {
+      allow read: if isAdmin() || (resource.data.enabled == true && resource.data.status == 'published');
+      allow create: if isAdmin() && isValidService(request.resource.data, serviceId);
+      allow update: if isAdmin() &&
+        isValidService(request.resource.data, serviceId) &&
+        areImmutableFieldsUnchanged(['id', 'createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /chatbotFlows/{flowId} {
+      allow read: if isAdmin() || flowId == 'main';
+      allow create, update: if isAdmin() &&
+        flowId in ['main', 'draft'] &&
+        isValidChatbotFlow(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /jobs/{jobId} {
+      allow read: if isAdmin() || resource.data.status in ['published', 'expired'];
+      allow create: if isAdmin() && isValidJob(request.resource.data, jobId);
+      allow update: if isAdmin() &&
+        isValidJob(request.resource.data, jobId) &&
+        areImmutableFieldsUnchanged(['id', 'createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /updates/{updateId} {
+      allow read: if isAdmin() || resource.data.status == 'published';
+      allow create: if isAdmin() && isValidUpdateItem(request.resource.data, updateId);
+      allow update: if isAdmin() &&
+        isValidUpdateItem(request.resource.data, updateId) &&
+        areImmutableFieldsUnchanged(['id', 'createdAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /settings/{settingId} {
+      allow read: if isAdmin() || settingId in [
+        'general', 'contact', 'footer', 'chatbot', 'maintenance', 'ads'
+      ];
+      allow create, update: if isAdmin() && isValidSettingsDoc(settingId, request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // ========================================================================
+    // Customer Submissions, Profiles & Operational Collections
+    // ========================================================================
+
+    match /applications/{appId} {
+      allow read: if isStaffOrAdmin() ||
+        (isAuthenticated() && resource.data.userId == request.auth.uid);
+
+      allow create: if isAuthenticated() &&
+        isValidApplication(request.resource.data, appId) &&
+        request.resource.data.userId == request.auth.uid &&
+        request.resource.data.status == 'submitted' &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.updatedAt == request.time &&
+        (!('adminNotes' in request.resource.data) || request.resource.data.adminNotes == '') &&
+        request.resource.data.statusHistory.size() <= 1 &&
+        (
+          request.resource.data.statusHistory.size() == 0 ||
+          (
+            isValidStatusHistoryEntry(request.resource.data.statusHistory[0]) &&
+            request.resource.data.statusHistory[0].status == 'submitted'
+          )
+        ) &&
+        isValidServiceForApplicationCreate(
+          request.resource.data.serviceId,
+          request.resource.data.feeAmount,
+          request.resource.data.paymentStatus
+        );
+
+      allow update: if (
+        isStaffOrAdmin() &&
+        isValidApplication(request.resource.data, appId) &&
+        areImmutableFieldsUnchanged(['id', 'userId', 'serviceId', 'categoryId', 'createdAt']) &&
+        (isAdmin() || areImmutableFieldsUnchanged(['feeAmount', 'statusLookupHash'])) &&
+        request.resource.data.updatedAt == request.time &&
+        isValidStaffAppStatusTransition(resource.data.status, request.resource.data.status)
+      ) || (
+        isAuthenticated() &&
+        resource.data.userId == request.auth.uid &&
+        isValidApplication(request.resource.data, appId) &&
+        isValidOwnerApplicationDocUpdate()
+      );
+
+      allow delete: if isAdmin();
+    }
+
+    match /applicationStatus/{lookupHash} {
+      allow read, write: if false;
+
+      match /items/{appId} {
+        allow read: if isStaffOrAdmin() || isValidLookupHash(lookupHash);
+
+        allow create: if isAuthenticated() &&
+          isValidLookupHash(lookupHash) &&
+          isValidApplicationStatusMirror(request.resource.data, appId) &&
+          request.resource.data.status == 'submitted' &&
+          (!('adminNotes' in request.resource.data) || request.resource.data.adminNotes == '') &&
+          request.resource.data.createdAt == request.time &&
+          request.resource.data.updatedAt == request.time &&
+          request.resource.data.statusHistory.size() <= 1 &&
+          (
+            request.resource.data.statusHistory.size() == 0 ||
+            (
+              isValidMirrorStatusHistoryEntry(request.resource.data.statusHistory[0]) &&
+              request.resource.data.statusHistory[0].status == 'submitted'
+            )
+          ) &&
+          matchesCreatedApplicationMirror(lookupHash, appId, request.resource.data);
+
+        allow update: if isStaffOrAdmin() &&
+          isValidLookupHash(lookupHash) &&
+          isValidApplicationStatusMirror(request.resource.data, appId) &&
+          areImmutableFieldsUnchanged(['id', 'createdAt']) &&
+          (isAdmin() || areImmutableFieldsUnchanged(['feeAmount'])) &&
+          request.resource.data.updatedAt == request.time &&
+          isValidStaffAppStatusTransition(resource.data.status, request.resource.data.status);
+
+        allow delete: if isAdmin();
+      }
+    }
+
+    match /jobApplications/{jobAppId} {
+      allow read: if isStaffOrAdmin() ||
+        (isAuthenticated() && resource.data.userId == request.auth.uid);
+
+      allow create: if isAuthenticated() &&
+        isValidJobApplication(request.resource.data, jobAppId) &&
+        request.resource.data.userId == request.auth.uid &&
+        request.resource.data.status == 'submitted' &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.updatedAt == request.time &&
+        isOpenPublishedJob(request.resource.data.jobId);
+
+      allow update: if isStaffOrAdmin() &&
+        isValidJobApplication(request.resource.data, jobAppId) &&
+        areImmutableFieldsUnchanged([
+          'id', 'jobId', 'jobTitle', 'companyName', 'userId',
+          'applicantName', 'email', 'phone', 'qualification',
+          'experience', 'coverNote', 'resumeUrl', 'resumeName', 'createdAt'
+        ]) &&
+        request.resource.data.updatedAt == request.time &&
+        isValidJobAppStatusTransition(resource.data.status, request.resource.data.status);
+
+      allow delete: if isAdmin();
+    }
+
+    match /notifications/{notifId} {
+      allow read: if isAdmin() ||
+        (isAuthenticated() && resource.data.userId == request.auth.uid);
+
+      allow create: if isStaffOrAdmin() &&
+        isValidNotification(request.resource.data, notifId) &&
+        request.resource.data.read == false &&
+        (!('readAt' in request.resource.data) || request.resource.data.readAt == null) &&
+        request.resource.data.createdAt == request.time;
+
+      allow update: if isAuthenticated() &&
+        resource.data.userId == request.auth.uid &&
+        isValidNotification(request.resource.data, notifId) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read', 'readAt']) &&
+        resource.data.read == false &&
+        request.resource.data.read == true &&
+        request.resource.data.readAt == request.time;
+
+      allow delete: if isAdmin();
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isStaffOrAdmin();
+
+      allow create: if (
+        isOwner(userId) &&
+        isValidUser(request.resource.data, userId) &&
+        request.resource.data.role == 'customer' &&
+        tokenEmailMatches(request.resource.data.email) &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.updatedAt == request.time
+      ) || (
+        isAdmin() &&
+        isValidUser(request.resource.data, userId) &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.updatedAt == request.time
+      );
+
+      allow update: if (
+        isOwner(userId) &&
+        isValidUser(request.resource.data, userId) &&
+        areImmutableFieldsUnchanged(['uid', 'role', 'email', 'createdAt']) &&
+        request.resource.data.updatedAt == request.time
+      ) || (
+        isAdmin() &&
+        isValidUser(request.resource.data, userId) &&
+        areImmutableFieldsUnchanged(['uid', 'createdAt']) &&
+        request.resource.data.updatedAt == request.time &&
+        (userId != request.auth.uid || request.resource.data.role == 'admin')
+      );
+
+      allow delete: if isAdmin() && userId != request.auth.uid;
+    }
+
+    match /adminLogs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isStaffOrAdmin() && isValidAdminLog(request.resource.data, logId);
+      allow update, delete: if false;
+    }
+
+    match /files/{fileId} {
+      allow read: if isStaffOrAdmin() || (
+        isAuthenticated() &&
+        resource.data.visibility == 'private' &&
+        resource.data.ownerUid == request.auth.uid
+      );
+
+      allow create: if (
+        isAdmin() &&
+        isValidFileRecord(request.resource.data, fileId) &&
+        request.resource.data.ownerUid == request.auth.uid &&
+        request.resource.data.createdAt == request.time
+      ) || (
+        isAuthenticated() &&
+        isValidFileRecord(request.resource.data, fileId) &&
+        request.resource.data.visibility == 'private' &&
+        request.resource.data.ownerUid == request.auth.uid &&
+        tokenEmailMatches(request.resource.data.ownerEmail) &&
+        request.resource.data.createdAt == request.time
+      );
+
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    // ========================================================================
+    // Default Deny Fallback
+    // ========================================================================
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

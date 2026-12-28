@@ -305,6 +305,7 @@ export interface ServiceApplication {
   status: ApplicationStatus;
   statusHistory: StatusHistoryEntry[];
   adminNotes?: string;
+  statusLookupHash?: string;
   createdAt?: TimestampLike | null;
   updatedAt?: TimestampLike | null;
 }
