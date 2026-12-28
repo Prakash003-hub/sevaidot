@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   BriefcaseBusiness,
   ClipboardList,
+  Database,
   FolderOpen,
   Home,
   IndianRupee,
@@ -29,6 +30,7 @@ export function AdminOverviewPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [toggling, setToggling] = useState(false);
+  const [seeding, setSeeding] = useState(false);
 
   const load = async () => {
     try {
@@ -64,6 +66,24 @@ export function AdminOverviewPage() {
     }
   };
 
+  const handleSeedCatalog = async () => {
+    const confirmMsg =
+      data && data.stats.totalServices > 0
+        ? 'Restore default Home, Services, Jobs, Updates, Settings, and Chatbot Flows in Firestore? Existing items with the same IDs will be overwritten.'
+        : 'Seed initial Home, Services, Jobs, Updates, Settings, and Chatbot Flows into Firestore now?';
+    if (!window.confirm(confirmMsg)) return;
+    try {
+      setSeeding(true);
+      const res = await adminService.seedCatalog();
+      await Promise.all([refreshSite(), load()]);
+      showToast(`Seeded ${res.count} documents into Firestore!`, 'success');
+    } catch (err) {
+      showToast(getApiErrorMessage(err), 'error');
+    } finally {
+      setSeeding(false);
+    }
+  };
+
   if (loading) return <LoadingState label="Loading admin dashboard..." />;
   if (error || !data) return <ErrorState message={error || 'Unable to load overview.'} onRetry={load} />;
 
@@ -83,16 +103,41 @@ export function AdminOverviewPage() {
           <h2 className="text-2xl font-extrabold text-navy-900">Dashboard Overview</h2>
           <p className="text-sm text-slate-600">Real-time operational snapshot across services, applications, jobs, and updates.</p>
         </div>
-        <Button
-          variant={settings?.maintenance?.enabled ? 'primary' : 'outline'}
-          size="sm"
-          loading={toggling}
-          onClick={toggleMaintenance}
-        >
-          <Power className="h-4 w-4" />
-          {settings?.maintenance?.enabled ? 'Disable Maintenance Mode' : 'Enable Maintenance Mode'}
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            loading={seeding}
+            onClick={handleSeedCatalog}
+          >
+            <Database className="h-4 w-4" />
+            {data.stats.totalServices === 0 ? 'Seed Default Catalog' : 'Restore Default Seed'}
+          </Button>
+          <Button
+            variant={settings?.maintenance?.enabled ? 'primary' : 'outline'}
+            size="sm"
+            loading={toggling}
+            onClick={toggleMaintenance}
+          >
+            <Power className="h-4 w-4" />
+            {settings?.maintenance?.enabled ? 'Disable Maintenance Mode' : 'Enable Maintenance Mode'}
+          </Button>
+        </div>
       </div>
+
+      {data.stats.totalServices === 0 && data.stats.totalJobs === 0 && (
+        <Card className="p-5 border-emerald-300 bg-[#EAF6EF] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <h3 className="text-base font-extrabold text-[#105C35]">Firestore Database Is Empty</h3>
+            <p className="text-xs text-[#172B22]">
+              Click <strong>Seed Default Catalog</strong> to publish all 6 Home sections, 10 categories, 18 services, 6 job alerts, 4 updates, 10 chatbot flows, and site settings with live demo images.
+            </p>
+          </div>
+          <Button size="sm" loading={seeding} onClick={handleSeedCatalog}>
+            <Database className="h-4 w-4" /> Seed Now
+          </Button>
+        </Card>
+      )}
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

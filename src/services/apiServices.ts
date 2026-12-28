@@ -1380,4 +1380,108 @@ export const adminService = {
     }
     return logs.sort((a, b) => toSortableMs(b.createdAt) - toSortableMs(a.createdAt));
   },
+  async seedCatalog() {
+    const seed = (await import('../data/publicCatalogSeed.json')).default as {
+      homeSections: HomeSection[];
+      navigation: NavItem[];
+      serviceCategories: ServiceCategory[];
+      services: ServiceItem[];
+      chatbotFlows: ChatbotFlowNode[];
+      jobs: JobPosting[];
+      updates: UpdateItem[];
+      settings: SiteSettingsBundle;
+    };
+
+    const batch = writeBatch(db);
+    let count = 0;
+
+    for (const s of seed.homeSections || []) {
+      const payload = stripUndefined({
+        ...s,
+        order: Math.max(0, Math.round(Number(s.order) || 0)),
+        updatedBy: 'admin',
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+      batch.set(doc(db, 'homeSections', s.id), payload as Record<string, unknown>);
+      count += 1;
+    }
+
+    for (const n of seed.navigation || []) {
+      const payload = stripUndefined({
+        ...n,
+        order: Math.max(0, Math.round(Number(n.order) || 0)),
+        updatedAt: serverTimestamp(),
+      });
+      batch.set(doc(db, 'navigation', n.id), payload as Record<string, unknown>);
+      count += 1;
+    }
+
+    for (const c of seed.serviceCategories || []) {
+      const payload = stripUndefined({
+        ...c,
+        order: Math.max(0, Math.round(Number(c.order) || 0)),
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+      batch.set(doc(db, 'serviceCategories', c.id), payload as Record<string, unknown>);
+      count += 1;
+    }
+
+    for (const srv of seed.services || []) {
+      const payload = stripUndefined({
+        ...srv,
+        fee: Math.max(0, Number(srv.fee) || 0),
+        order: Math.max(0, Math.round(Number(srv.order) || 0)),
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+      batch.set(doc(db, 'services', srv.id), payload as Record<string, unknown>);
+      count += 1;
+    }
+
+    for (const j of seed.jobs || []) {
+      const payload = stripUndefined({
+        ...j,
+        displayOrder: Math.max(0, Math.round(Number(j.displayOrder) || 0)),
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+      batch.set(doc(db, 'jobs', j.id), payload as Record<string, unknown>);
+      count += 1;
+    }
+
+    for (const u of seed.updates || []) {
+      const payload = stripUndefined({
+        ...u,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+      batch.set(doc(db, 'updates', u.id), payload as Record<string, unknown>);
+      count += 1;
+    }
+
+    for (const k of SETTING_KEYS) {
+      const sectionData = seed.settings?.[k];
+      if (!sectionData) continue;
+      const payload = stripUndefined({
+        ...(sectionData as object),
+        updatedAt: serverTimestamp(),
+      });
+      batch.set(doc(db, 'settings', k), payload as Record<string, unknown>);
+      count += 1;
+    }
+
+    const flows = Array.isArray(seed.chatbotFlows) ? stripUndefined(seed.chatbotFlows) : [];
+    batch.set(doc(db, 'chatbotFlows', 'draft'), { items: flows, updatedAt: serverTimestamp() });
+    batch.set(doc(db, 'chatbotFlows', 'main'), {
+      items: filterEnabledFlowTree(flows),
+      updatedAt: serverTimestamp(),
+    });
+    count += 2;
+
+    await batch.commit();
+    await writeAdminLog('catalog.seed', 'system', 'seed', `Seeded ${count} catalog document(s) into Firestore`);
+    return { ok: true, count };
+  },
 };
